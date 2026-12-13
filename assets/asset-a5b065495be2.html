@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Clínica Essenza Saúde — Consultas, Exames e Terapias em São Paulo</title>
+<meta name="description" content="Clínica Essenza Saúde: consultas médicas, exames, fisioterapia e teleconsulta com agendamento online e pelo WhatsApp. Aceitamos os principais convênios.">
+<meta property="og:title" content="Clínica Essenza Saúde">
+<meta property="og:description" content="Cuidado completo para você e sua família: consultas, exames e terapias em um só lugar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MedicalClinic","name":"Clínica Essenza Saúde","telephone":"+55-11-90000-0000","address":{"@type":"PostalAddress","streetAddress":"Av. Paulista, 1000","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"01311-100","addressCountry":"BR"},"openingHours":["Mo-Fr 07:00-20:00","Sa 07:00-14:00"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f9f8; --surface:#ffffff; --surface2:#e8f3f1; --ink:#0b2e3a; --muted:#52707c;
+  --brand:#0e7c7b; --brand-d:#095e5d; --deep:#07303f; --accent:#f2a65a; --line:#d8e8e4;
+  --ok:#12805c; --shadow:0 18px 45px rgba(7,48,63,.13); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#07191f;--surface:#0c2731;--surface2:#10323e;--ink:#e9f4f2;--muted:#a7c2c6;--brand:#2bb3a3;--brand-d:#1d8f83;--deep:#04141a;--line:#1c424f;--shadow:0 18px 45px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+section[id]{scroll-margin-top:92px}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.12;margin:0}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:76px 0}
+.eyebrow{font-weight:700;color:var(--brand);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.sec-head{max-width:680px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:12px}
+.sec-head p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;font:600 1rem "Public Sans",sans-serif;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--brand);color:#fff}
+.btn-p:hover{background:var(--brand-d)}
+.btn-o{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+.btn-w{background:#22b358;color:#fff}
+.btn-w:hover{background:#1a9448}
+
+/* topbar + header */
+.topbar{background:var(--deep);color:#cfe6e2;font-size:.85rem}
+.topbar .wrap{display:flex;gap:22px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.topbar b{color:#fff}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.scrolled{box-shadow:0 8px 30px rgba(7,48,63,.12)}
+.nav{display:flex;align-items:center;gap:26px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.logo-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,var(--brand),#35b8a6);display:grid;place-items:center;flex:none}
+.logo b{font-family:Sora,sans-serif;font-size:1.18rem;display:block;line-height:1.05;color:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.logo span{font-size:.74rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
+.menu{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-weight:600;padding:10px 2px}
+.menu a:hover{color:var(--brand)}
+.burger{display:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;cursor:pointer;padding:0;color:var(--ink);width:44px;height:44px;min-height:44px;flex:none;place-items:center}
+@media(max-width:900px){
+  .menu{display:none;position:absolute;top:calc(100% + 8px);left:16px;right:16px;background:var(--surface);flex-direction:column;gap:0;padding:10px 14px 14px;border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 48px rgba(7,48,63,.20)}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:13px 6px;border-bottom:1px solid var(--line);border-radius:8px}
+  .menu li:last-child a,.menu li:last-child .menu-wa{border-bottom:0}
+  .burger{display:grid}
+  .nav .btn{padding:10px 16px;min-height:44px;white-space:nowrap}
+  .logo{gap:9px}.logo-mark{width:40px;height:40px}
+  .topbar .hide-s{display:none}
+}
+
+/* hero */
+.hero{padding:56px 0 70px;background:radial-gradient(720px 420px at 88% -10%,color-mix(in srgb,var(--brand) 20%,transparent),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--surface2);color:var(--brand-d);font-weight:700;font-size:.85rem;padding:8px 15px;border-radius:999px;margin-bottom:20px}
+@media(prefers-color-scheme:dark){.pill{color:#7fe0d2}}
+.hero h1{font-size:clamp(2.15rem,5.4vw,3.6rem);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .lead{color:var(--muted);font-size:1.13rem;margin:20px 0 30px;max-width:540px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:flex;gap:34px;flex-wrap:wrap;margin-top:42px}
+.trust div b{font-family:Sora,sans-serif;font-size:1.45rem;display:block}
+.trust div span{color:var(--muted);font-size:.88rem}
+.stars{color:var(--accent);letter-spacing:2px}
+.hero-media{position:relative}
+.hero-media>img{border-radius:28px;aspect-ratio:1/1.02;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+.float-card{position:absolute;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:14px 18px;display:flex;gap:12px;align-items:center}
+.float-card b{display:block;font-size:.95rem}
+.float-card span{color:var(--muted);font-size:.83rem}
+.fc1{left:-18px;bottom:34px}
+.fc2{right:-10px;top:26px}
+.dot{width:11px;height:11px;border-radius:50%;background:#22b358;flex:none;box-shadow:0 0 0 5px rgba(34,179,88,.18)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.fc1{left:10px}.fc2{right:10px}.hero{padding-top:34px}}
+
+/* quick actions */
+.quick{padding:0 0 8px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-6px}
+.quick a{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-decoration:none;display:block}
+.quick a:hover{border-color:var(--brand)}
+.quick .ic{width:48px;height:48px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;margin-bottom:14px}
+.quick b{display:block;font-family:Sora,sans-serif;margin-bottom:4px}
+.quick span{color:var(--muted);font-size:.9rem}
+@media(max-width:900px){.quick-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.nav .btn{display:none}.logo b{font-size:.98rem}}
+@media(max-width:480px){.quick-grid{grid-template-columns:1fr}.conv-grid div{padding:18px 10px;font-size:.95rem}.logo span span{display:none}.logo b{font-size:1rem}.nav{gap:12px}.nav .btn{padding:10px 14px;font-size:.92rem}}
+
+/* services */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem "Public Sans",sans-serif;cursor:pointer}
+.filters button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card .ic{width:54px;height:54px;border-radius:16px;background:linear-gradient(140deg,var(--surface2),color-mix(in srgb,var(--brand) 22%,var(--surface)));display:grid;place-items:center;margin-bottom:18px}
+.card h3{font-size:1.12rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin:18px 0 14px;font-size:.88rem;color:var(--muted)}
+.card .meta b{color:var(--ink);font-size:1rem}
+.card button{align-self:flex-start;background:none;border:0;color:var(--brand);font:700 1rem "Public Sans",sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
+@media(max-width:1020px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.cards{grid-template-columns:1fr}}
+
+/* about */
+.about{background:var(--surface)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.about img{border-radius:26px;aspect-ratio:4/3.1;object-fit:cover;width:100%}
+.about h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:16px}
+.about p{color:var(--muted);margin-bottom:16px}
+.check{list-style:none;margin:22px 0 30px;padding:0;display:grid;gap:13px}
+.check li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.check .tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:1px}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.doc img{aspect-ratio:4/4.1;object-fit:cover;object-position:top;width:100%}
+.doc .info{padding:20px}
+.doc h3{font-size:1.05rem}
+.doc .esp{color:var(--brand);font-weight:700;font-size:.9rem;margin:3px 0}
+.doc .crm{color:var(--muted);font-size:.83rem}
+.doc button{margin-top:14px;width:100%;min-height:46px;border-radius:12px;border:2px solid var(--brand);background:none;color:var(--brand);font:700 .95rem "Public Sans",sans-serif;cursor:pointer}
+.doc button:hover{background:var(--brand);color:#fff}
+@media(max-width:1020px){.team{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.team{grid-template-columns:1fr}.doc img{aspect-ratio:4/3}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:st}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font:700 1.15rem Sora,sans-serif;margin-bottom:16px}
+.step h3{font-size:1.05rem;margin-bottom:7px}
+.step p{color:var(--muted);font-size:.93rem}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* convenios */
+.conv{background:var(--deep);color:#e6f2f0}
+.conv .eyebrow{color:#7fe0d2}
+.conv .sec-head p{color:#a9c8c4}
+.conv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.conv-grid div{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px 18px;text-align:center;font-family:Sora,sans-serif;font-weight:700;font-size:1.02rem;background:rgba(255,255,255,.04)}
+.conv-grid span{display:block;font-family:"Public Sans",sans-serif;font-weight:400;font-size:.82rem;color:#a9c8c4;margin-top:5px}
+.conv-note{margin-top:26px;color:#a9c8c4}
+.conv-note b{color:#fff}
+@media(max-width:900px){.conv-grid{grid-template-columns:1fr 1fr}}
+
+/* testimonials */
+.testi{background:var(--surface)}
+.t-box{max-width:780px;margin:0 auto;text-align:center}
+.t-box .stars{font-size:1.3rem}
+.t-quote{font-size:clamp(1.15rem,2.6vw,1.45rem);font-family:Sora,sans-serif;font-weight:600;margin:20px 0 18px;min-height:3.4em}
+.t-who b{display:block}
+.t-who span{color:var(--muted);font-size:.9rem}
+.t-nav{display:flex;justify-content:center;gap:12px;margin-top:28px}
+.t-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1.1rem}
+.t-dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.t-dots button{width:36px;height:36px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.t-dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.t-dots button.on i{background:var(--brand);width:26px;border-radius:99px}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.3rem;margin-bottom:6px}
+.panel .sub{color:var(--muted);font-size:.94rem;margin-bottom:24px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;min-height:50px;padding:12px 15px;border:2px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font:400 1rem "Public Sans",sans-serif}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand)}
+.slots{display:flex;flex-wrap:wrap;gap:9px}
+.slots button{min-height:44px;padding:9px 17px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 .95rem "Public Sans",sans-serif;cursor:pointer}
+.slots button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.slots button:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.err{color:#c0392b;font-weight:600;font-size:.92rem;min-height:1.4em;margin:6px 0}
+.side{background:var(--deep);color:#e6f2f0;border-radius:24px;padding:30px}
+.side h3{color:#fff;margin-bottom:18px}
+.side ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:13px;font-size:.95rem}
+.side li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:11px}
+.side li span{color:#a9c8c4}
+.side .btn{width:100%}
+.confirm{text-align:center;padding:14px 0}
+.confirm .big{width:76px;height:76px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin:0 auto 20px}
+.confirm dl{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:24px 0;display:grid;gap:10px}
+.confirm dl div{display:flex;justify-content:space-between;gap:16px}
+.confirm dt{color:var(--muted)} .confirm dd{margin:0;font-weight:700;text-align:right}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}.frow{grid-template-columns:1fr}.panel{padding:24px 20px}}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 24px}
+summary{cursor:pointer;font-weight:700;font-family:Sora,sans-serif;padding:18px 0;min-height:48px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--brand);flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 20px}
+
+/* contact */
+.contact{background:var(--surface)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.mapbox{border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.mapbox img{width:100%;aspect-ratio:900/560;object-fit:cover}
+.map-attr{font-size:.75rem;color:var(--muted);padding:8px 4px 0}
+.map-attr a{color:var(--muted)}
+.info-list{display:grid;gap:18px;margin-bottom:26px}
+.info-list div{display:flex;gap:15px}
+.info-list .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--surface2);display:grid;place-items:center}
+.info-list b{display:block}
+.contact-grid>*{min-width:0}
+.info-list>div>div{min-width:0}
+.info-list span{overflow-wrap:anywhere}
+.mapbox img{height:auto}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:26px}}
+.info-list span{color:var(--muted)}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+/* cta + footer */
+.cta{background:linear-gradient(135deg,var(--brand),#0a5c6e);color:#fff;border-radius:28px;padding:52px 40px;text-align:center}
+.cta h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:14px}
+.cta p{color:#d6efec;max-width:560px;margin:0 auto 28px}
+.cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta .btn-p{background:#fff;color:var(--brand-d)}
+footer{background:var(--deep);color:#a9c8c4;padding:60px 0 34px;font-size:.94rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:36px;margin-bottom:42px}
+footer h4{color:#fff;font-family:Sora,sans-serif;margin:0 0 16px;font-size:1rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.foot-bot{border-top:1px solid rgba(255,255,255,.14);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.demo-note{font-size:.8rem;opacity:.75}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}section{padding:54px 0}.cta{padding:40px 22px}}
+
+/* whatsapp float + modal + toast */
+/* sem botão embaixo: menu e WhatsApp no topo */
+.menu-wa{background:none;border:0;cursor:pointer;font:600 1rem "Public Sans",sans-serif;color:#12805c;padding:10px 2px;min-height:44px}
+@media(max-width:900px){.menu-wa{display:block;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--line)}}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(4,25,32,.62);display:none;place-items:end center;padding:0}
+.modal.open{display:grid}
+.modal-card{background:var(--surface);width:min(480px,100%);border-radius:26px 26px 0 0;padding:30px 26px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.modal{place-items:center;padding:20px}.modal-card{border-radius:26px}}
+.modal-card h3{font-size:1.25rem;margin-bottom:8px}
+.modal-card p{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.wa-msg{background:#dcf5e3;color:#123b26;border-radius:14px 14px 14px 4px;padding:15px 17px;margin-bottom:20px;font-size:.96rem}
+@media(prefers-color-scheme:dark){.wa-msg{background:#123c2b;color:#d9f2e2}}
+.modal-card .row{display:flex;gap:12px;flex-wrap:wrap}
+.modal-card .row .btn{flex:1}
+.toast{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;background:var(--deep);color:#fff;padding:15px 24px;border-radius:999px;font-weight:600;box-shadow:var(--shadow);transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>🕐 Seg a Sex, <b>7h às 20h</b> · Sáb, <b>7h às 14h</b></span>
+  <span class="hide-s">📍 Av. Paulista, 1000 — São Paulo/SP</span>
+  <span>☎ <b>(11) 4000-0000</b></span>
+</div></div>
+
+<header id="header"><div class="wrap nav">
+  <a class="logo" href="#inicio" aria-label="Clínica Essenza Saúde — início">
+    <span class="logo-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M4.5 12h15" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg></span>
+    <span><b>Essenza</b><span>Clínica de Saúde</span></span>
+  </a>
+  <ul class="menu" id="menu">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#convenios">Convênios</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><button type="button" class="menu-wa" data-wa>WhatsApp</button></li>
+  </ul>
+  <a class="btn btn-p" href="#agendar">Agendar consulta</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</div></header>
+
+<main>
+<!-- INÍCIO -->
+<section class="hero" id="inicio"><div class="wrap hero-grid">
+  <div>
+    <span class="pill">● Agendamento aberto para esta semana</span>
+    <h1>Cuidado completo para a sua saúde, <em>sem espera e sem complicação</em></h1>
+    <p class="lead">Consultas, exames e terapias em um só lugar, com equipe multidisciplinar, atendimento humanizado e agendamento online em menos de 2 minutos.</p>
+    <div class="hero-cta">
+      <a class="btn btn-p" href="#agendar">Agendar online</a>
+      <button class="btn btn-w" data-wa type="button">Falar no WhatsApp</button>
+    </div>
+    <div class="trust">
+      <div><b><span class="stars">★★★★★</span> 4,9</b><span>2.340 avaliações de pacientes</span></div>
+      <div><b>+38 mil</b><span>pacientes atendidos</span></div>
+      <div><b>14</b><span>especialidades</span></div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img src="assets/hero.webp" alt="Médica conversando com paciente em consultório claro e moderno" fetchpriority="high" decoding="async">
+    <div class="float-card fc2"><span class="dot"></span><div><b>Teleconsulta disponível</b><span>Atendimento por vídeo, de onde você estiver</span></div></div>
+    <div class="float-card fc1"><span class="dot"></span><div><b>Horários esta semana</b><span>Clínica geral com vagas abertas</span></div></div>
+  </div>
+</div></section>
+
+<div class="wrap quick"><div class="quick-grid">
+  <a href="#agendar"><span class="ic">📅</span><b>Agendar consulta</b><span>Escolha especialidade, dia e horário</span></a>
+  <a href="#agendar" data-quick="exames"><span class="ic">🧪</span><b>Exames e resultados</b><span>Laboratório próprio, resultado online</span></a>
+  <a href="#convenios"><span class="ic">💳</span><b>Convênios aceitos</b><span>Veja se o seu plano é atendido</span></a>
+  <a href="#agendar" data-quick="tele"><span class="ic">💻</span><b>Teleconsulta</b><span>Consulta por vídeo com receita digital</span></a>
+</div></div>
+
+<!-- SERVIÇOS -->
+<section id="servicos"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Nossos serviços</p>
+    <h2>Especialidades e exames para toda a família</h2>
+    <p>Do check-up anual ao tratamento contínuo: filtre por área e agende direto com o profissional certo.</p>
+  </div>
+  <div class="filters" role="tablist" aria-label="Filtrar serviços">
+    <button class="on" data-f="todos" type="button">Todos</button>
+    <button data-f="consultas" type="button">Consultas</button>
+    <button data-f="exames" type="button">Exames</button>
+    <button data-f="terapias" type="button">Terapias</button>
+  </div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<!-- SOBRE -->
+<section class="about" id="sobre"><div class="wrap about-grid">
+  <img src="assets/fisio.jpg" alt="Paciente em sessão de fisioterapia acompanhada por profissional da clínica" loading="lazy" decoding="async">
+  <div>
+    <p class="eyebrow">Sobre a Essenza</p>
+    <h2>Há 12 anos cuidando de pessoas, não só de sintomas</h2>
+    <p>Nascemos com a proposta de reunir, no mesmo endereço, consulta, exame e terapia — para você não precisar peregrinar entre clínicas diferentes a cada etapa do tratamento.</p>
+    <p>Hoje somos mais de 60 profissionais entre médicos, fisioterapeutas, psicólogos e nutricionistas, com prontuário digital integrado e acompanhamento contínuo do seu histórico.</p>
+    <ul class="check">
+      <li><span class="tick">✓</span> Prontuário digital: seu histórico acompanha você em todas as especialidades</li>
+      <li><span class="tick">✓</span> Resultados de exames online, com aviso no WhatsApp quando ficarem prontos</li>
+      <li><span class="tick">✓</span> Acessibilidade completa e estacionamento no local</li>
+      <li><span class="tick">✓</span> Lembrete automático da consulta, com opção de remarcar em 1 toque</li>
+    </ul>
+    <a class="btn btn-o" href="#equipe">Conhecer a equipe</a>
+  </div>
+</div></section>
+
+<!-- EQUIPE -->
+<section id="equipe"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Corpo clínico</p>
+    <h2>Profissionais que você conhece pelo nome</h2>
+    <p>Equipe fixa, sem rodízio: o médico que te atende hoje é o mesmo que acompanha seu retorno.</p>
+  </div>
+  <div class="team" id="team"></div>
+</div></section>
+
+<!-- COMO FUNCIONA -->
+<section style="padding-top:10px"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Agendar leva menos de 2 minutos</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><h3>Escolha a especialidade</h3><p>Selecione a área e o profissional de sua preferência, presencial ou por teleconsulta.</p></div>
+    <div class="step"><h3>Marque dia e horário</h3><p>Veja os horários livres em tempo real e confirme com nome e celular.</p></div>
+    <div class="step"><h3>Receba a confirmação</h3><p>Enviamos a confirmação e o lembrete pelo WhatsApp, com orientações de preparo.</p></div>
+    <div class="step"><h3>Seja atendido sem fila</h3><p>Chegue com 10 minutos de antecedência. Check-in rápido com documento e carteirinha.</p></div>
+  </div>
+</div></section>
+
+<!-- CONVÊNIOS -->
+<section class="conv" id="convenios"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Convênios e pagamento</p>
+    <h2>Atendemos os principais planos de saúde</h2>
+    <p>Não achou o seu plano? Fale com a recepção — a rede credenciada é atualizada todo mês.</p>
+  </div>
+  <div class="conv-grid">
+    <div>Plano Azul Saúde<span>Consultas e exames</span></div>
+    <div>VidaPrime<span>Consultas e terapias</span></div>
+    <div>Saúde Total<span>Rede completa</span></div>
+    <div>BemEstar Card<span>Consultas</span></div>
+    <div>MedVida<span>Consultas e exames</span></div>
+    <div>Protege Saúde<span>Rede completa</span></div>
+    <div>CliniPlan<span>Terapias</span></div>
+    <div>Família Segura<span>Consultas e exames</span></div>
+  </div>
+  <p class="conv-note"><b>Particular:</b> consultas a partir de R$ 150, com pagamento no Pix, cartão de crédito ou débito — e parcelamento de exames em até 3x sem juros.</p>
+</div></section>
+
+<!-- DEPOIMENTOS -->
+<section class="testi"><div class="wrap">
+  <div class="sec-head" style="margin:0 auto 10px;text-align:center">
+    <p class="eyebrow">Quem já se cuida aqui</p>
+    <h2>Histórias de pacientes</h2>
+  </div>
+  <div class="t-box">
+    <div class="stars">★★★★★</div>
+    <p class="t-quote" id="tQuote"></p>
+    <div class="t-who"><b id="tName"></b><span id="tMeta"></span></div>
+    <div class="t-nav">
+      <button id="tPrev" type="button" aria-label="Depoimento anterior">‹</button>
+      <button id="tNext" type="button" aria-label="Próximo depoimento">›</button>
+    </div>
+    <div class="t-dots" id="tDots"></div>
+  </div>
+</div></section>
+
+<!-- AGENDAMENTO -->
+<section id="agendar"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Agendamento online</p>
+    <h2>Reserve seu horário agora</h2>
+    <p>Preencha abaixo e nossa equipe confirma pelo WhatsApp em até 30 minutos no horário comercial.</p>
+  </div>
+  <div class="book-grid">
+    <div class="panel" id="bookPanel">
+      <form id="bookForm" novalidate>
+        <h3>Solicitar agendamento</h3>
+        <p class="sub">Demonstração: nenhum dado é enviado ou guardado.</p>
+        <div class="frow">
+          <div class="field"><label for="fEsp">Especialidade</label><select id="fEsp"></select></div>
+          <div class="field"><label for="fProf">Profissional</label><select id="fProf"></select></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="fTipo">Tipo de atendimento</label>
+            <select id="fTipo"><option>Presencial</option><option>Teleconsulta (vídeo)</option></select></div>
+          <div class="field"><label for="fData">Data</label><input type="date" id="fData"></div>
+        </div>
+        <div class="field"><label>Horários disponíveis</label><div class="slots" id="slots"></div></div>
+        <div class="frow">
+          <div class="field"><label for="fNome">Seu nome completo</label><input id="fNome" autocomplete="name" placeholder="Ex.: Maria Silva"></div>
+          <div class="field"><label for="fTel">Celular (WhatsApp)</label><input id="fTel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321"></div>
+        </div>
+        <div class="field"><label for="fConv">Convênio</label>
+          <select id="fConv"><option>Particular</option><option>Plano Azul Saúde</option><option>VidaPrime</option><option>Saúde Total</option><option>MedVida</option><option>Outro</option></select></div>
+        <p class="err" id="fErr" role="alert"></p>
+        <button class="btn btn-p" type="submit" style="width:100%">Confirmar solicitação</button>
+      </form>
+      <div class="confirm" id="confirm" hidden>
+        <div class="big"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0e7c7b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+        <h3>Solicitação recebida!</h3>
+        <p class="sub" style="margin:8px 0 0">Em um site real, a clínica confirmaria pelo WhatsApp. Guarde seu protocolo:</p>
+        <dl id="confirmList"></dl>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+          <button class="btn btn-w" data-wa type="button">Confirmar pelo WhatsApp</button>
+          <button class="btn btn-o" id="again" type="button">Novo agendamento</button>
+        </div>
+      </div>
+    </div>
+    <aside class="side">
+      <h3>Horários de funcionamento</h3>
+      <ul>
+        <li><span>Segunda a sexta</span><b>7h às 20h</b></li>
+        <li><span>Sábado</span><b>7h às 14h</b></li>
+        <li><span>Domingo e feriados</span><b>Fechado</b></li>
+        <li><span>Laboratório</span><b>Seg a Sáb, 6h30 às 12h</b></li>
+      </ul>
+      <h3>Prefere falar com a gente?</h3>
+      <p style="color:#a9c8c4;margin-bottom:18px">Nossa recepção responde no WhatsApp em horário comercial.</p>
+      <button class="btn btn-w" data-wa type="button">Chamar no WhatsApp</button>
+      <p style="margin-top:16px;font-size:.9rem;color:#a9c8c4">Urgências: ligue <b style="color:#fff">(11) 4000-0000</b></p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section style="padding-top:6px"><div class="wrap">
+  <div class="sec-head" style="margin:0 auto 38px;text-align:center">
+    <p class="eyebrow">Perguntas frequentes</p>
+    <h2>Dúvidas de quem vai agendar</h2>
+  </div>
+  <div class="faq">
+    <details><summary>Preciso de encaminhamento para agendar?</summary><p>Não. Você pode agendar direto com qualquer especialidade. O encaminhamento só é exigido por alguns convênios para exames específicos — nossa equipe avisa antes, se for o seu caso.</p></details>
+    <details><summary>Como funciona a teleconsulta?</summary><p>Você recebe um link seguro no WhatsApp 15 minutos antes do horário. A consulta é por vídeo, e receita, atestado e pedidos de exame são emitidos com assinatura digital e enviados em PDF.</p></details>
+    <details><summary>Posso remarcar ou cancelar?</summary><p>Pode, sem custo, até 4 horas antes do horário — pelo link do lembrete no WhatsApp ou ligando para a recepção.</p></details>
+    <details><summary>Quais documentos devo levar?</summary><p>Documento com foto e, se for usar convênio, a carteirinha do plano (física ou digital). Para exames, traga também o pedido médico, se tiver.</p></details>
+    <details><summary>Os resultados ficam disponíveis online?</summary><p>Sim. Assim que o laudo é liberado, você recebe um aviso e acessa o resultado na área do paciente com seu CPF e a senha entregue na recepção.</p></details>
+    <details><summary>A clínica atende crianças?</summary><p>Atendemos pediatria a partir de 2 anos, além de psicologia infantil e fonoaudiologia. Para bebês, indicamos parceiros especializados.</p></details>
+  </div>
+</div></section>
+
+<!-- CONTATO -->
+<section class="contact" id="contato"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Contato e localização</p>
+    <h2>Estamos na Av. Paulista, a 3 minutos do metrô</h2>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="mapbox"><img src="assets/mapa.png" width="900" height="560" loading="lazy" decoding="async" alt="Mapa da região da Av. Paulista, em São Paulo, com marcador no endereço de exemplo da clínica"></div>
+      <p class="map-attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
+    </div>
+    <div>
+      <div class="info-list">
+        <div><span class="ic">📍</span><div><b>Endereço</b><span>Av. Paulista, 1000 — Bela Vista, São Paulo/SP<br>CEP 01311-100 · Estacionamento no local</span></div></div>
+        <div><span class="ic">☎️</span><div><b>Telefone e WhatsApp</b><span>(11) 4000-0000 · (11) 90000-0000</span></div></div>
+        <div><span class="ic">✉️</span><div><b>E-mail</b><span>contato@clinicaessenza.com.br</span></div></div>
+        <div><span class="ic">🌐</span><div><b>Site</b><span>www.clinicaessenza.com.br</span></div></div>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="frow">
+          <div class="field"><label for="cNome">Nome</label><input id="cNome" autocomplete="name" placeholder="Seu nome"></div>
+          <div class="field"><label for="cTel">Celular ou e-mail</label><input id="cTel" placeholder="Como respondemos você?"></div>
+        </div>
+        <div class="field"><label for="cMsg">Mensagem</label><textarea id="cMsg" rows="3" placeholder="Ex.: Vocês atendem meu convênio para fisioterapia?"></textarea></div>
+        <p class="err" id="cErr" role="alert"></p>
+        <button class="btn btn-p" type="submit">Enviar mensagem</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap"><div class="cta">
+  <h2>Sua saúde não pode esperar a agenda liberar</h2>
+  <p>Horários para esta semana em clínica geral, cardiologia, psicologia e fisioterapia. Agende em 2 minutos.</p>
+  <div class="row">
+    <a class="btn btn-p" href="#agendar">Agendar consulta</a>
+    <button class="btn btn-w" data-wa type="button">Falar no WhatsApp</button>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#inicio" style="margin-bottom:16px">
+        <span class="logo-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M4.5 12h15" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg></span>
+        <span><b style="color:#fff">Essenza</b><span>Clínica de Saúde</span></span>
+      </a>
+      <p>Consultas, exames e terapias com equipe multidisciplinar no coração de São Paulo.</p>
+    </div>
+    <div><h4>Navegação</h4><ul>
+      <li><a href="#inicio">Início</a></li><li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li><li><a href="#equipe">Equipe</a></li>
+      <li><a href="#agendar">Agendar</a></li>
+    </ul></div>
+    <div><h4>Especialidades</h4><ul>
+      <li><a href="#servicos">Clínica geral</a></li><li><a href="#servicos">Cardiologia</a></li>
+      <li><a href="#servicos">Psicologia</a></li><li><a href="#servicos">Fisioterapia</a></li>
+      <li><a href="#servicos">Exames laboratoriais</a></li>
+    </ul></div>
+    <div><h4>Contato</h4><ul>
+      <li>Av. Paulista, 1000 — São Paulo/SP</li>
+      <li>(11) 4000-0000</li>
+      <li>contato@clinicaessenza.com.br</li>
+      <li>Seg a Sex, 7h às 20h · Sáb, 7h às 14h</li>
+    </ul></div>
+  </div>
+  <div class="foot-bot">
+    <span>© <span id="year"></span> Clínica Essenza Saúde · Responsável técnico: Dr. Exemplo — CRM-SP 000.000</span>
+    <span class="demo-note">Site de demonstração para portfólio — clínica, equipe, contatos e valores fictícios.</span>
+  </div>
+</div></footer>
+
+<!-- Sem botão embaixo: menu e WhatsApp no topo -->
+
+<div class="modal" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+  <div class="modal-card">
+    <h3 id="waTitle">Falar com a clínica no WhatsApp</h3>
+    <p>Em um site real, este botão abre o WhatsApp da clínica <b>(11) 90000-0000</b> com a mensagem já preenchida:</p>
+    <div class="wa-msg" id="waMsg">Olá! Vim pelo site da Clínica Essenza e gostaria de agendar uma consulta. Podem me ajudar?</div>
+    <div class="row">
+      <button class="btn btn-w" id="waCopy" type="button">Copiar mensagem</button>
+      <button class="btn btn-o" id="waClose" type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* dados fictícios da demonstração */
+var SERVICES=[
+ {n:"Clínica geral",c:"consultas",i:"🩺",d:"Check-up, prevenção e acompanhamento contínuo da sua saúde e da família.",t:"40 min",p:"R$ 150"},
+ {n:"Cardiologia",c:"consultas",i:"❤️",d:"Avaliação do coração, pressão arterial, eletrocardiograma e risco cardiovascular.",t:"40 min",p:"R$ 220"},
+ {n:"Pediatria",c:"consultas",i:"🧒",d:"Acompanhamento do crescimento, vacinas e saúde das crianças a partir de 2 anos.",t:"40 min",p:"R$ 180"},
+ {n:"Ginecologia",c:"consultas",i:"🌸",d:"Saúde da mulher, preventivo, planejamento familiar e acompanhamento hormonal.",t:"40 min",p:"R$ 210"},
+ {n:"Exames laboratoriais",c:"exames",i:"🧪",d:"Sangue, urina e hormônios com coleta no local e resultado online em até 48h.",t:"Coleta rápida",p:"a partir de R$ 25"},
+ {n:"Ultrassonografia",c:"exames",i:"🖥️",d:"Ultrassom abdominal, pélvico, tireoide e Doppler com laudo no mesmo dia.",t:"30 min",p:"R$ 190"},
+ {n:"Fisioterapia",c:"terapias",i:"🦴",d:"Reabilitação ortopédica e pós-operatória, dor crônica e retorno ao esporte.",t:"50 min",p:"R$ 120"},
+ {n:"Psicologia",c:"terapias",i:"🧠",d:"Terapia individual para ansiedade, estresse e autoconhecimento, presencial ou online.",t:"50 min",p:"R$ 160"},
+ {n:"Nutrição",c:"terapias",i:"🥗",d:"Plano alimentar personalizado para emagrecimento, diabetes e performance.",t:"50 min",p:"R$ 170"}
+];
+var TEAM=[
+ {n:"Dra. Marina Costa",e:"Clínica geral",img:"assets/dra1.jpg",alt:"Retrato da Dra. Marina Costa, médica clínica geral"},
+ {n:"Dr. Rafael Almeida",e:"Cardiologia",img:"assets/dr1.jpg",alt:"Retrato do Dr. Rafael Almeida, cardiologista"},
+ {n:"Dra. Juliana Prado",e:"Ginecologia",img:"assets/dra2.jpg",alt:"Retrato da Dra. Juliana Prado, ginecologista"},
+ {n:"Dr. Carlos Menezes",e:"Fisioterapia",reg:"CREFITO-SP 000.000",img:"assets/dr2.jpg",alt:"Retrato do Dr. Carlos Menezes, fisioterapeuta"}
+];
+var PROFS={"Clínica geral":["Dra. Marina Costa","Dr. Felipe Rocha"],"Cardiologia":["Dr. Rafael Almeida"],"Pediatria":["Dra. Ana Beatriz Lima"],"Ginecologia":["Dra. Juliana Prado"],"Exames laboratoriais":["Equipe do laboratório"],"Ultrassonografia":["Dr. Paulo Sérgio Reis"],"Fisioterapia":["Dr. Carlos Menezes","Dra. Larissa Fontoura"],"Psicologia":["Dra. Camila Duarte"],"Nutrição":["Dra. Renata Vieira"]};
+var TESTIS=[
+ {q:"“Agendei pelo site de manhã e fui atendida no mesmo dia. A médica ouviu tudo com calma e o resultado do exame chegou no meu WhatsApp dois dias depois.”",n:"Fernanda M.",m:"Paciente de clínica geral"},
+ {q:"“Depois da cirurgia no joelho, fiz 20 sessões de fisioterapia aqui. Voltei a correr em 4 meses. Equipe atenciosa do começo ao fim.”",n:"Roberto A.",m:"Paciente de fisioterapia"},
+ {q:"“Faço acompanhamento psicológico online há um ano. A facilidade de remarcar pelo WhatsApp e a pontualidade fazem toda a diferença na minha rotina.”",n:"Camila S.",m:"Paciente de psicologia"},
+ {q:"“Levo minha filha na pediatria e eu me consulto na ginecologia, tudo no mesmo lugar e pelo convênio. Não troco por nada.”",n:"Patrícia L.",m:"Paciente há 3 anos"}
+];
+
+/* header / menu */
+addEventListener("scroll",function(){$("#header").classList.toggle("scrolled",scrollY>10)},{passive:true});
+$("#burger").addEventListener("click",function(){
+  var m=$("#menu"),open=m.classList.toggle("open");
+  this.setAttribute("aria-expanded",open);
+});
+$$("#menu a").forEach(function(a){a.addEventListener("click",function(){$("#menu").classList.remove("open")})});
+
+/* serviços */
+$("#cards").innerHTML=SERVICES.map(function(s){
+  return '<article class="card" data-c="'+s.c+'"><span class="ic" style="font-size:26px">'+s.i+'</span><h3>'+s.n+'</h3><p>'+s.d+'</p><div class="meta"><span>⏱ '+s.t+'</span><b>'+s.p+'</b></div><button type="button" data-book="'+s.n+'">Agendar →</button></article>';
+}).join("");
+$$(".filters button").forEach(function(b){b.addEventListener("click",function(){
+  $$(".filters button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  $$("#cards .card").forEach(function(c){c.hidden=b.dataset.f!=="todos"&&c.dataset.c!==b.dataset.f});
+})});
+
+/* equipe */
+$("#team").innerHTML=TEAM.map(function(d){
+  return '<article class="doc"><img src="'+d.img+'" alt="'+d.alt+'" loading="lazy" decoding="async"><div class="info"><h3>'+d.n+'</h3><p class="esp">'+d.e+'</p><p class="crm">'+(d.reg||'CRM-SP 000.000')+' · registro fictício</p><button type="button" data-book="'+d.e+'" data-prof="'+d.n+'">Agendar com '+d.n.split(" ")[0]+' '+d.n.split(" ")[1]+'</button></div></article>';
+}).join("");
+
+/* depoimentos */
+var ti=0,tTimer;
+function showT(i){
+  ti=(i+TESTIS.length)%TESTIS.length;
+  $("#tQuote").textContent=TESTIS[ti].q;$("#tName").textContent=TESTIS[ti].n;$("#tMeta").textContent=TESTIS[ti].m;
+  $$("#tDots button").forEach(function(d,j){d.classList.toggle("on",j===ti)});
+}
+$("#tDots").innerHTML=TESTIS.map(function(_,j){return '<button type="button" aria-label="Depoimento '+(j+1)+'"><i></i></button>'}).join("");
+$$("#tDots button").forEach(function(d,j){d.addEventListener("click",function(){showT(j);restartT()})});
+$("#tPrev").addEventListener("click",function(){showT(ti-1);restartT()});
+$("#tNext").addEventListener("click",function(){showT(ti+1);restartT()});
+function restartT(){clearInterval(tTimer);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)tTimer=setInterval(function(){showT(ti+1)},6000)}
+showT(0);restartT();
+
+/* agendamento */
+var fEsp=$("#fEsp"),fProf=$("#fProf"),fData=$("#fData"),slotSel="";
+fEsp.innerHTML=Object.keys(PROFS).map(function(k){return "<option>"+k+"</option>"}).join("");
+function fillProfs(prefer){
+  fProf.innerHTML=PROFS[fEsp.value].map(function(p){return "<option"+(p===prefer?" selected":"")+">"+p+"</option>"}).join("");
+}
+var today=new Date(),iso=function(d){return d.toISOString().slice(0,10)};
+fData.min=iso(today);fData.value=iso(today);
+function fillSlots(){
+  slotSel="";
+  var d=new Date(fData.value+"T12:00:00"),seed=d.getDate()+d.getMonth()*31+fEsp.selectedIndex*7;
+  var times=["08:00","08:40","09:20","10:00","10:40","11:20","13:30","14:10","14:50","15:30","16:10","17:00","17:40","18:20","19:00"];
+  if(d.getDay()===0){$("#slots").innerHTML="<span style='color:var(--muted)'>Domingo a clínica não abre. Escolha outro dia.</span>";return}
+  if(d.getDay()===6)times=times.slice(0,6);
+  $("#slots").innerHTML=times.map(function(t,i){
+    var busy=(seed+i*3)%4===0;
+    return '<button type="button" data-t="'+t+'"'+(busy?" disabled":"")+">"+t+"</button>";
+  }).join("");
+  $$("#slots button:not(:disabled)").forEach(function(b){b.addEventListener("click",function(){
+    $$("#slots button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");slotSel=b.dataset.t;$("#fErr").textContent="";
+  })});
+}
+fEsp.addEventListener("change",function(){fillProfs();fillSlots()});
+fData.addEventListener("change",fillSlots);
+fillProfs();fillSlots();
+
+function goBook(esp,prof){
+  if(PROFS[esp]){fEsp.value=esp;fillProfs(prof);fillSlots()}
+  document.getElementById("agendar").scrollIntoView({behavior:"smooth"});
+  toast("Especialidade selecionada: "+esp);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-book]");
+  if(b)goBook(b.dataset.book,b.dataset.prof);
+  var q=e.target.closest("[data-quick]");
+  if(q){if(q.dataset.quick==="exames")goBook("Exames laboratoriais");if(q.dataset.quick==="tele"){$("#fTipo").value="Teleconsulta (vídeo)";toast("Teleconsulta selecionada")}}
+});
+
+$("#fTel").addEventListener("input",function(){
+  var v=this.value.replace(/\D/g,"").slice(0,11);
+  if(v.length>6)this.value="("+v.slice(0,2)+") "+v.slice(2,7)+"-"+v.slice(7);
+  else if(v.length>2)this.value="("+v.slice(0,2)+") "+v.slice(2);
+  else if(v.length)this.value="("+v;
+});
+
+$("#bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nome=$("#fNome").value.trim(),tel=$("#fTel").value.replace(/\D/g,""),err=$("#fErr");
+  if(nome.length<3){err.textContent="Informe seu nome completo para continuar.";$("#fNome").focus();return}
+  if(tel.length<10){err.textContent="Informe um celular válido com DDD.";$("#fTel").focus();return}
+  if(!fData.value){err.textContent="Escolha a data da consulta.";return}
+  if(!slotSel){err.textContent="Escolha um dos horários disponíveis.";return}
+  err.textContent="";
+  var d=new Date(fData.value+"T12:00:00");
+  var dataFmt=d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"});
+  var proto="ESS-"+Math.floor(100000+Math.random()*900000);
+  var rows=[["Protocolo",proto],["Paciente",nome],["Especialidade",fEsp.value],["Profissional",fProf.value],
+    ["Atendimento",$("#fTipo").value],["Data e hora",dataFmt+" às "+slotSel],["Convênio",$("#fConv").value]];
+  $("#confirmList").innerHTML=rows.map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>"}).join("");
+  $("#waMsg").textContent="Olá! Acabei de solicitar um agendamento pelo site. Protocolo "+proto+": "+fEsp.value+" com "+fProf.value+", "+dataFmt+" às "+slotSel+" ("+$("#fTipo").value+"). Meu nome é "+nome+".";
+  this.hidden=true;$("#confirm").hidden=false;
+  document.getElementById("bookPanel").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("#again").addEventListener("click",function(){
+  $("#confirm").hidden=true;var f=$("#bookForm");f.hidden=false;f.reset();
+  fData.value=iso(new Date());fillProfs();fillSlots();
+});
+
+/* contato */
+$("#contactForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if($("#cNome").value.trim().length<2||$("#cMsg").value.trim().length<5){
+    $("#cErr").textContent="Preencha seu nome e a mensagem para enviar.";return;
+  }
+  $("#cErr").textContent="";this.reset();
+  toast("Mensagem registrada na demonstração. Em um site real, ela chegaria ao e-mail da clínica.");
+});
+
+/* whatsapp / toast */
+var toastTimer;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},4200);
+}
+$$("[data-wa]").forEach(function(b){b.addEventListener("click",function(){$("#waModal").classList.add("open")})});
+$("#waClose").addEventListener("click",function(){$("#waModal").classList.remove("open")});
+$("#waModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+addEventListener("keydown",function(e){if(e.key==="Escape")$("#waModal").classList.remove("open")});
+$("#waCopy").addEventListener("click",function(){
+  var txt=$("#waMsg").textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("Mensagem copiada!")},function(){toast(txt)});
+  else toast(txt);
+});
+$("#year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
