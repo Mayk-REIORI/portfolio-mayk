@@ -1251,7 +1251,19 @@
   .ev-fav{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:32px;border-radius:50%;border:0;background:rgba(11,14,18,.72);color:#9aa3ab;font-size:16px;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2}
   .ev-fav.on{color:#f59e0b}
   .ev-tile .ev-in-cart{top:auto;bottom:8px;right:8px;background:#0f766e}
-  /* Estoque: sem menu embaixo — navegação só pelas três barras no topo (menu lateral) */
+  /* Estoque: só menu embaixo (Menu/Início/Vender/Produtos/Estoque), sem barrinha no topo */
+  #ev-burger{display:none}
+  .ev-bottom{flex:none;display:flex;background:#0b0e12;border-top:1px solid #2c3138;padding:6px 4px 4px;position:relative;z-index:6}
+  .ev-bottom button{flex:1;min-width:0;background:none;border:0;color:#9aa3ab;font-family:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px 4px;min-height:52px;cursor:pointer;position:relative;border-radius:12px}
+  .ev-bottom button svg{width:22px;height:22px;flex:none}
+  .ev-bottom button:active{background:#1b1f24}
+  .ev-bottom button.on{color:#5eead4;background:#123b36}
+  .ev-bottom .bbadge{position:absolute;top:3px;right:calc(50% - 21px);background:#f59e0b;color:#23180a;font-size:10.5px;font-weight:900;min-width:19px;height:19px;border-radius:999px;place-items:center;padding:0 5px;line-height:1}
+  .ev.light .ev-bottom{background:#ffffff;border-color:#e0e7e2}
+  .ev.light .ev-bottom button{color:#68766e}
+  .ev.light .ev-bottom button:active{background:#edf1ef}
+  .ev.light .ev-bottom button.on{color:#0a5f4a;background:#e6f4ef}
+  body.dev-tablet.ori-landscape .ev-bottom{grid-column:1/-1;grid-row:3}
 
   /* ===== APARÊNCIA REAL — Agendamento Barbearia (tema escuro carvão e latão) ===== */
   .tile-bb{background:linear-gradient(145deg,#2c3136,#14171a);color:#e8b95a}
@@ -1343,7 +1355,7 @@
   .bb-swatch{width:42px;height:42px;min-height:42px;border-radius:50%;border:3px solid transparent;padding:0;cursor:pointer}
   .bb-swatch.on{border-color:var(--bbtext)}
   .bb-linkbox{background:var(--bbsurf2);border:1px dashed var(--bbbord);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:800;word-break:break-all;color:var(--bbacc);margin-top:10px}
-  /* Barbearia: sem menu embaixo — navegação só pelas três barras no topo (menu lateral) */
+  /* Barbearia: sem menu embaixo — só três barras na superior esquerda (menu lateral) */
   .bb-drawer{position:absolute;inset:0;z-index:20;visibility:hidden}
   .bb-drawer.on{visibility:visible}
   .bb-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s;cursor:pointer;padding:0}
@@ -1443,7 +1455,14 @@
   .yk-notice.info{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
   .yk-fotospick button{border:2px solid var(--ybord)}
   .yk-swatch{border:1px solid var(--ybord);background:var(--ysurf)}
-  /* Catálogo: sem menu embaixo — navegação só pelas três barras no topo (menu lateral) */
+  /* Catálogo: só menu embaixo (Menu/Início/Catálogo/Sacola/Pedidos), sem barrinha no topo */
+  #yk-topbtn{display:none}
+  .yk-bottom{flex:none;display:flex;background:var(--ysurf);border-top:1px solid var(--ybord);padding:6px 4px 4px;position:relative;z-index:6}
+  .yk-bottom button{flex:1;min-width:0;background:none;border:0;color:var(--ydim);font-family:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px 4px;min-height:52px;cursor:pointer;position:relative;border-radius:12px}
+  .yk-bottom button svg{width:22px;height:22px;flex:none}
+  .yk-bottom button:active{background:var(--ysurf2)}
+  .yk-bottom button.on{color:var(--ybrand-deep);background:var(--ybrand-soft)}
+  .yk-bottom .bbadge{position:absolute;top:3px;right:calc(50% - 21px);background:#e8a33d;color:#23180a;font-size:10.5px;font-weight:900;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px;line-height:1}
   .yk-banner{background:linear-gradient(120deg,var(--ybrand-base),var(--ybrand-deep));color:#fff;border-radius:14px;padding:15px 14px;margin-bottom:10px}
   .yk-banner b{font-size:16.5px;display:block;line-height:1.25}
   .yk-banner span{font-size:12px;opacity:.92;display:block;margin-top:3px;line-height:1.5}
@@ -2412,7 +2431,7 @@
                   </div>
                   <p class="ev-sec">VENCENDO PRIMEIRO</p>
                   <div id="ev-home-alertas"></div>
-                  <p class="ev-hint">Toque no botão de menu, no topo, para ver todas as telas do aplicativo.</p>
+                  <p class="ev-hint">Toque em Menu, embaixo, para ver todas as telas do aplicativo.</p>
                 </div>
 
                 <!-- PRODUTOS -->
@@ -2536,7 +2555,14 @@
                 </div>
               </div>
 
-              <!-- Sem menu embaixo: as três barras no topo abrem o menu lateral -->
+              <!-- Menu embaixo: Menu / Início / Vender / Produtos / Estoque -->
+              <nav class="ev-bottom" aria-label="Menu inferior do Sistema de Estoque e Vendas">
+                <button type="button" data-evbottom="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+                <button type="button" class="on" data-evbottom="inicio" data-evgo="inicio" aria-label="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.8V21h14V9.8"/></svg>Início</button>
+                <button type="button" data-evbottom="vendas" data-evgo="vendas" aria-label="Vender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M2.5 3h2l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h9.7a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg>Vender</button>
+                <button type="button" data-evbottom="produtos" data-evgo="produtos" aria-label="Produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>Produtos</button>
+                <button type="button" data-evbottom="estoque" data-evgo="estoque" aria-label="Estoque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>Estoque<span class="bbadge" id="ev-low-badge" style="display:none">0</span></button>
+              </nav>
 
               <!-- LEITOR DE CÓDIGO DE BARRAS -->
               <div class="ev-scanwrap" id="ev-scanwrap" aria-hidden="true">
@@ -2590,7 +2616,8 @@
                 <div class="yk-screen" data-yks="extra"><div id="yk-extra-wrap"></div></div>
               </div>
 
-              <!-- Sem menu embaixo: as três barras no topo abrem o menu lateral -->
+              <!-- Menu embaixo: Menu / Início / Catálogo / Sacola / Pedidos (preenchido pelo ykRenderBottom) -->
+              <nav class="yk-bottom" id="yk-bottom" aria-label="Menu inferior do Catálogo"></nav>
 
               <!-- MENU LATERAL -->
               <div class="yk-drawer" id="yk-drawer" aria-hidden="true">
@@ -5119,12 +5146,12 @@
     }
     if(id==='busca-ia' && !buscaLoaded){ document.getElementById('busca-frame').src='https://iroinaky-achaia.static.hf.space'; buscaLoaded=true; }
     if(id==='busca-ia-safe' && !buscaSafeLoaded){ document.getElementById('busca-safe-frame').src='https://iroinaky-achaia-safe.static.hf.space'; buscaSafeLoaded=true; }
-    if(id==='saude-cliente' && !saudeClienteLoaded){ document.getElementById('saude-cliente-frame').src='assets/asset-28b0ef81a534.html'; saudeClienteLoaded=true; }
+    if(id==='saude-cliente' && !saudeClienteLoaded){ document.getElementById('saude-cliente-frame').src='assets/asset-c2c4cf4e5924.html'; saudeClienteLoaded=true; }
     if(id==='saude-completo' && !saudeCompletoLoaded){ document.getElementById('saude-completo-frame').src='assets/asset-b87613ec7a5f.html'; saudeCompletoLoaded=true; }
-    if(id==='cardapio-digital' && !cardapioLoaded){ document.getElementById('cardapio-digital-frame').src='assets/asset-4a5824355acc.html'; cardapioLoaded=true; }
-    if(id==='gestao-comercio' && !gestaoLoaded){ document.getElementById('gestao-comercio-frame').src='assets/asset-1e6a26dbcd91.html'; gestaoLoaded=true; }
-    if(id==='venda-ingressos' && !ingressosLoaded){ document.getElementById('venda-ingressos-frame').src='assets/asset-6d310f95b519.html'; ingressosLoaded=true; }
-    if(id==='crm-captacao' && !crmLoaded){ document.getElementById('crm-captacao-frame').src='assets/asset-f7d1e935bf5d.html'; crmLoaded=true; }
+    if(id==='cardapio-digital' && !cardapioLoaded){ document.getElementById('cardapio-digital-frame').src='assets/asset-8a8785c643db.html'; cardapioLoaded=true; }
+    if(id==='gestao-comercio' && !gestaoLoaded){ document.getElementById('gestao-comercio-frame').src='assets/asset-6bd0489af266.html'; gestaoLoaded=true; }
+    if(id==='venda-ingressos' && !ingressosLoaded){ document.getElementById('venda-ingressos-frame').src='assets/asset-fc53a2111990.html'; ingressosLoaded=true; }
+    if(id==='crm-captacao' && !crmLoaded){ document.getElementById('crm-captacao-frame').src='assets/asset-c4b79e0e2bc4.html'; crmLoaded=true; }
     if(id==='youtube' && !ytLoaded){ document.getElementById('yt-frame').src='https://www.youtube.com/embed/videoseries?list=UUBJmwvImdndjvtypRB2EFcA&rel=0&playsinline=1&enablejsapi=1'; ytLoaded=true; }
     if(id==='recents'){ renderRecents(); }
     if(id==='clima' && typeof fetchBarueri==='function'){ fetchBarueri(); }
@@ -7182,12 +7209,12 @@
      dentro do portfólio. Nada de link direto para o arquivo em assets/:
      no aplicativo isso baixava um arquivo blob que não abria. */
   var SITES={
-    'saude-cliente':{src:'assets/asset-28b0ef81a534.html',title:'Site de saúde — versão para cliente que já tem domínio e logo'},
+    'saude-cliente':{src:'assets/asset-c2c4cf4e5924.html',title:'Site de saúde — versão para cliente que já tem domínio e logo'},
     'saude-completo':{src:'assets/asset-b87613ec7a5f.html',title:'Site de saúde — versão completa'},
-    'cardapio-digital':{src:'assets/asset-4a5824355acc.html',title:'Cardápio Digital — vários estabelecimentos'},
-    'gestao-comercio':{src:'assets/asset-1e6a26dbcd91.html',title:'Sistema de Gestão para Comércio e Assistência Técnica'},
-    'venda-ingressos':{src:'assets/asset-6d310f95b519.html',title:'Venda de Ingressos'},
-    'crm-captacao':{src:'assets/asset-f7d1e935bf5d.html',title:'CRM de Captação e Automação'}
+    'cardapio-digital':{src:'assets/asset-8a8785c643db.html',title:'Cardápio Digital — vários estabelecimentos'},
+    'gestao-comercio':{src:'assets/asset-6bd0489af266.html',title:'Sistema de Gestão para Comércio e Assistência Técnica'},
+    'venda-ingressos':{src:'assets/asset-fc53a2111990.html',title:'Venda de Ingressos'},
+    'crm-captacao':{src:'assets/asset-c4b79e0e2bc4.html',title:'CRM de Captação e Automação'}
   };
   var viewer=document.getElementById('site-viewer'),
       frame=document.getElementById('site-viewer-frame'),
