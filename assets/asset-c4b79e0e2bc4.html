@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CRM de Captação e Automação — demonstração</title>
+<meta name="description" content="Demonstração do CRM de Captação e Automação: leads, funil de vendas, tarefas de retorno, automações de WhatsApp e relatórios, com dados fictícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08111f; --bg2:#0b1626; --surf:#101d31; --surf2:#152540; --bord:#22365a;
+    --text:#eef4fc; --dim:#9db1cc; --dim2:#7186a5;
+    --acc:#0ea5c6; --acc2:#2563eb; --accsoft:#0c2f42; --green:#2dd4a8; --greenbg:#0d3b31;
+    --amber:#f5a400; --amberbg:#3d2c0d; --red:#ff8a7a; --redbg:#40201c; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;overflow-x:clip}
+  body{font-family:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--text);min-height:100dvh}
+  button{font-family:inherit;cursor:pointer;min-height:36px}
+  input,select,textarea{font-family:inherit}
+  .app{max-width:1060px;margin:0 auto;display:flex;flex-direction:column;height:100dvh;min-height:0}
+  /* topo */
+  .top{flex:none;display:flex;align-items:center;gap:10px;padding:14px 14px 12px}
+  .logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 8px 20px rgba(14,165,198,.35)}
+  .logo svg{width:25px;height:25px}
+  .brand{flex:1;min-width:0}
+  .brand b{font-family:"Sora",sans-serif;font-size:16.5px;display:block;line-height:1.15}
+  .brand span{font-size:11.5px;color:var(--dim);font-weight:700;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .demo-badge{flex:none;font-size:10px;font-weight:900;letter-spacing:.06em;color:#06202b;background:var(--green);border-radius:999px;padding:5px 9px}
+  .body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px 14px 20px;-webkit-overflow-scrolling:touch}
+  .body::-webkit-scrollbar{width:0}
+  .screen{display:none}
+  .screen.on{display:block;animation:in .2s ease}
+  @keyframes in{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion: reduce){.screen.on{animation:none}}
+  h1{font-family:"Sora",sans-serif;font-size:23px;margin:8px 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--dim);font-size:13px;line-height:1.55;margin:0 0 14px}
+  .sec{font-family:"Sora",sans-serif;font-size:14.5px;margin:18px 0 9px;display:flex;align-items:center;gap:8px}
+  .sec small{font-family:"Manrope",sans-serif;font-size:11.5px;color:var(--dim2);font-weight:700}
+  .card{background:var(--surf);border:1px solid var(--bord);border-radius:17px;padding:14px;margin-bottom:10px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{background:var(--surf);border:1px solid var(--bord);border-radius:17px;padding:14px 13px}
+  .kpi b{font-family:"Sora",sans-serif;font-size:24px;display:block;line-height:1.05}
+  .kpi span{font-size:11.5px;color:var(--dim);font-weight:700;display:block;margin-top:5px;line-height:1.4}
+  .kpi .up{color:var(--green)}
+  .kpi.warn b{color:var(--amber)}
+  /* funil resumido */
+  .funnel-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+  .funnel-row .fl{width:92px;flex:none;font-size:12.5px;font-weight:800}
+  .funnel-bar{flex:1;height:16px;border-radius:6px;background:var(--surf2);overflow:hidden}
+  .funnel-bar i{display:block;height:100%;border-radius:6px;transition:width .35s ease}
+  .funnel-row .fv{width:74px;flex:none;text-align:right;font-size:12px;color:var(--dim);font-weight:800}
+  /* listas estilo WhatsApp */
+  .row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--surf);border:1px solid var(--bord);border-radius:16px;padding:12px;margin-bottom:8px;color:var(--text)}
+  button.row:active{transform:scale(.985)}
+  .av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-family:"Sora",sans-serif;font-weight:800;font-size:15px}
+  .row .info{flex:1;min-width:0}
+  .row .name{font-size:14px;font-weight:800;line-height:1.25;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .row .meta{font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.5}
+  .row .side{flex:none;text-align:right}
+  .row .side b{font-family:"Sora",sans-serif;font-size:14px;display:block}
+  .row .side span{font-size:10.5px;color:var(--dim2);font-weight:700}
+  .tag{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.03em;padding:3px 7px;border-radius:999px;background:var(--accsoft);color:#5fd3ee}
+  .tag.hot{background:var(--redbg);color:var(--red)}
+  .tag.won{background:var(--greenbg);color:var(--green)}
+  .tag.lost{background:#2a2f3a;color:#9aa7ba}
+  .tag.amber{background:var(--amberbg);color:var(--amber)}
+  /* tarefas */
+  .task{display:flex;align-items:center;gap:11px;background:var(--surf);border:1px solid var(--bord);border-radius:16px;padding:12px;margin-bottom:8px}
+  .check{flex:none;width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid var(--bord);background:transparent;color:#06202b;font-size:16px;font-weight:900;display:grid;place-items:center;padding:0}
+  .task.done .check{background:var(--green);border-color:var(--green)}
+  .task .info{flex:1;min-width:0}
+  .task .name{font-size:13.5px;font-weight:800;line-height:1.3}
+  .task.done .name{text-decoration:line-through;color:var(--dim2)}
+  .task .meta{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.45}
+  .task .when{flex:none;font-size:11px;font-weight:900;color:var(--amber);background:var(--amberbg);padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .task.done .when{color:var(--dim2);background:var(--surf2)}
+  /* busca e filtros */
+  .search{width:100%;border:1.5px solid var(--bord);background:var(--surf);border-radius:13px;padding:11px 12px;font-size:14px;color:var(--text);min-height:44px}
+  .search::placeholder{color:var(--dim2)}
+  .search:focus{outline:2px solid var(--acc);border-color:transparent}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 4px}
+  .chip{border:1.5px solid var(--bord);background:var(--surf);color:var(--dim);font-weight:800;font-size:12px;border-radius:999px;padding:7px 12px;min-height:34px}
+  .chip.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+  /* funil por etapa */
+  .stage-head{display:flex;align-items:center;gap:8px;margin:18px 0 9px}
+  .stage-head i{width:11px;height:11px;border-radius:50%;flex:none}
+  .stage-head b{font-family:"Sora",sans-serif;font-size:14.5px}
+  .stage-head span{font-size:11.5px;color:var(--dim2);font-weight:800}
+  .stage-head .sum{margin-left:auto;font-size:12px;color:var(--dim);font-weight:800}
+  .lead-card{background:var(--surf);border:1px solid var(--bord);border-radius:16px;padding:12px;margin-bottom:8px}
+  .lead-top{display:flex;gap:11px;align-items:center;width:100%;background:none;border:0;padding:0;color:var(--text);text-align:left;min-height:0}
+  .lead-actions{display:flex;gap:7px;margin-top:11px}
+  .lead-actions button{flex:1;border:0;border-radius:11px;font-weight:800;font-size:12px;padding:10px 4px;min-height:40px;color:#fff}
+  .lead-actions button:active{transform:scale(.97)}
+  .btn-acc{background:linear-gradient(145deg,var(--acc),var(--acc2))}
+  .btn-ghost{background:var(--surf2);color:var(--text)!important;border:1.5px solid var(--bord)!important}
+  .btn-green{background:#0a7a5e}
+  .btn-red{background:#7a2d1a}
+  .empty{color:var(--dim2);font-size:13px;text-align:center;padding:18px 8px;line-height:1.55}
+  /* formulários */
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:11.5px;font-weight:800;color:var(--dim);margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--bord);background:var(--surf);border-radius:12px;padding:11px 12px;font-size:14px;color:var(--text);min-height:44px}
+  .field textarea{min-height:70px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+  .frow{display:flex;gap:9px}
+  .frow .field{flex:1;min-width:0}
+  .submit{width:100%;border:0;border-radius:14px;background:linear-gradient(145deg,var(--acc),var(--acc2));color:#fff;font-weight:800;font-size:14.5px;padding:13px;min-height:48px}
+  .submit:active{transform:scale(.98)}
+  .ghost-btn{width:100%;border:1.5px solid var(--bord);border-radius:14px;background:transparent;color:var(--text);font-weight:800;font-size:13.5px;padding:12px;min-height:46px;margin-top:9px}
+  /* automação */
+  .flow{display:flex;gap:11px;align-items:flex-start;background:var(--surf);border:1px solid var(--bord);border-radius:17px;padding:14px;margin-bottom:10px}
+  .flow .fic{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff}
+  .flow .fic svg{width:22px;height:22px}
+  .flow .info{flex:1;min-width:0}
+  .flow .name{font-size:14px;font-weight:800;line-height:1.3}
+  .flow .meta{font-size:12px;color:var(--dim);margin-top:3px;line-height:1.55}
+  .flow .stats{font-size:11.5px;color:var(--dim2);font-weight:700;margin-top:6px}
+  .flow .stats b{color:var(--green)}
+  .toggle{flex:none;width:50px;height:28px;min-height:28px;border-radius:999px;border:0;background:#2a3a58;position:relative;padding:0}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8a9bb5;transition:.2s}
+  .toggle.on{background:#0a7a5e}
+  .toggle.on::after{left:25px;background:#fff}
+  .flow-test{margin-top:10px;border:1.5px solid var(--acc);background:var(--accsoft);color:#5fd3ee;font-weight:800;font-size:12px;border-radius:999px;padding:8px 13px;min-height:36px}
+  .msg-box{background:var(--bg2);border:1px solid var(--bord);border-radius:13px;padding:12px;font-size:13px;line-height:1.6;color:var(--dim);margin:9px 0}
+  .msg-box b{color:var(--text)}
+  .log-item{display:flex;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--bord)}
+  .log-item:last-child{border-bottom:0}
+  .log-item .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--green);margin-top:5px}
+  .log-item .info{flex:1;min-width:0;font-size:12.5px;line-height:1.55;color:var(--dim)}
+  .log-item .info b{color:var(--text)}
+  .log-item .when{flex:none;font-size:11px;color:var(--dim2);font-weight:800;white-space:nowrap}
+  /* relatórios */
+  .bar-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+  .bar-row .bl{width:104px;flex:none;font-size:12.5px;font-weight:800}
+  .bar-track{flex:1;height:14px;border-radius:6px;background:var(--surf2);overflow:hidden}
+  .bar-track i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .35s ease}
+  .bar-row .bv{width:86px;flex:none;text-align:right;font-size:12px;color:var(--dim);font-weight:800}
+  .rep-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px dashed var(--bord)}
+  .rep-line:last-child{border-bottom:0}
+  .rep-line span{font-size:13px;color:var(--dim);font-weight:700;line-height:1.4}
+  .rep-line b{font-family:"Sora",sans-serif;font-size:15.5px;white-space:nowrap}
+  /* sem menu embaixo: três barras na superior esquerda abrem o menu lateral */
+  .top-burger{flex:none;width:44px;height:44px;min-height:44px;border-radius:13px;border:1px solid var(--bord);background:var(--surf);color:var(--text);display:grid;place-items:center;padding:0}
+  .top-burger svg{width:22px;height:22px}
+  .top-burger:active{background:var(--surf2)}
+  /* menu lateral */
+  .drawer{position:fixed;inset:0;z-index:30;display:none}
+  .drawer.on{display:block}
+  .backdrop{position:absolute;inset:0;background:rgba(3,6,12,.62);border:0;padding:0;min-height:0;width:100%}
+  .panel{position:absolute;top:0;left:0;bottom:0;width:min(300px,86vw);background:#0d1a2e;display:flex;flex-direction:column;box-shadow:20px 0 40px rgba(0,0,0,.45);animation:slide .28s cubic-bezier(.32,.72,.28,1)}
+  @keyframes slide{from{transform:translateX(-102%)}to{transform:translateX(0)}}
+  @media (prefers-reduced-motion: reduce){.panel{animation:none}}
+  .panel-head{display:flex;align-items:center;gap:10px;padding:18px 15px 12px}
+  .panel-head b{font-family:"Sora",sans-serif;font-size:16px;display:block;line-height:1.2}
+  .panel-head span{font-size:11.5px;color:var(--dim);font-weight:700}
+  .panel-close{margin-left:auto;width:38px;height:38px;min-height:38px;border-radius:50%;border:1.5px solid var(--bord);background:transparent;color:var(--text);font-size:14px;flex:none;padding:0}
+  .menu{flex:1;overflow-y:auto;padding:4px 12px 10px;display:flex;flex-direction:column;gap:2px}
+  .menu-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:var(--text);font-size:15px;font-weight:700;padding:11px 10px;border-radius:13px;min-height:48px}
+  .menu-item svg{width:21px;height:21px;color:var(--dim);flex:none}
+  .menu-item .chev{margin-left:auto;color:var(--dim2);font-size:17px;font-weight:400}
+  .menu-item.active{background:var(--accsoft);color:#5fd3ee}
+  .menu-item.active svg{color:#5fd3ee}
+  .menu-sec{font-size:10.5px;font-weight:900;letter-spacing:.09em;color:var(--dim2);margin:14px 10px 5px}
+  .panel-foot{flex:none;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bord);font-size:11.5px;color:var(--dim2);line-height:1.55;text-align:center}
+  /* detalhe do lead */
+  .sheet-back{position:fixed;inset:0;z-index:40;background:rgba(3,6,12,.62);display:none}
+  .sheet-back.on{display:block}
+  .sheet{position:absolute;left:0;right:0;bottom:0;max-height:92dvh;overflow-y:auto;background:#0d1a2e;border-radius:24px 24px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:up .3s cubic-bezier(.32,.72,.28,1)}
+  @keyframes up{from{transform:translateY(102%)}to{transform:translateY(0)}}
+  @media (prefers-reduced-motion: reduce){.sheet{animation:none}}
+  .grip{width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.32);margin:2px auto 14px}
+  .sheet-head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+  .sheet-head .av{width:52px;height:52px;font-size:18px}
+  .sheet-head b{font-family:"Sora",sans-serif;font-size:18px;display:block;line-height:1.2}
+  .sheet-head span{font-size:12px;color:var(--dim);font-weight:700;display:block;margin-top:2px;line-height:1.45}
+  .sheet-close{margin-left:auto;width:38px;height:38px;min-height:38px;border-radius:50%;border:1.5px solid var(--bord);background:transparent;color:var(--text);font-size:14px;flex:none;padding:0}
+  .stage-pick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+  .timeline{margin-top:6px}
+  .tl-item{display:flex;gap:11px;padding:9px 0}
+  .tl-item .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:4px}
+  .tl-item .info{flex:1;min-width:0;font-size:13px;line-height:1.55;color:var(--dim)}
+  .tl-item .info b{color:var(--text)}
+  .tl-item .when{flex:none;font-size:11px;color:var(--dim2);font-weight:800;white-space:nowrap}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:#eef4fc;color:#0b1626;font-size:12.5px;font-weight:800;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .hint{font-size:11.5px;color:var(--dim2);text-align:center;line-height:1.6;margin:16px 4px 0}
+  /* tablet / tela larga: duas colunas, sem rolagem para o lado */
+  @media (min-width:720px){
+    .top{padding:20px 22px 12px}
+    .body{padding:2px 22px 26px}
+    .kpis{grid-template-columns:repeat(4,1fr)}
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+    .sheet{left:50%;right:auto;transform:translateX(-50%);width:min(620px,94vw);border-radius:24px;bottom:24px;max-height:88dvh}
+    @keyframes up{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button type="button" class="top-burger" data-menu aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-6.2 7.2V19l-3.6 2v-9.8L4 4z"/></svg></span>
+    <div class="brand">
+      <b>CRM de Captação e Automação</b>
+      <span id="brand-sub">Capte, responda e venda sem perder lead</span>
+    </div>
+    <span class="demo-badge">DEMO</span>
+  </header>
+
+  <main class="body" id="body">
+
+    <!-- INÍCIO -->
+    <section class="screen on" id="scr-inicio" aria-label="Início do CRM">
+      <h1>Olá, equipe de vendas</h1>
+      <p class="sub">Os leads chegam do site, do Instagram e do WhatsApp, caem no funil e ninguém fica sem retorno. Empresa e clientes fictícios, só para conhecer.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="cols">
+        <div>
+          <h2 class="sec">Funil de vendas <small>agora</small></h2>
+          <div class="card" id="funnel-box"></div>
+          <h2 class="sec">De onde vêm os leads</h2>
+          <div class="card" id="origins-box"></div>
+        </div>
+        <div>
+          <h2 class="sec">Retornos de hoje <small>toque no círculo ao concluir</small></h2>
+          <div id="tasks-box"></div>
+          <h2 class="sec">Leads quentes <small>responder primeiro</small></h2>
+          <div id="hot-box"></div>
+        </div>
+      </div>
+      <button type="button" class="submit" data-go="captacao">Testar a página de captação</button>
+      <p class="hint">Demonstração sem login e com dados fictícios. Na versão completa, os leads, as tarefas e as automações ficam salvos na conta da sua empresa.</p>
+    </section>
+
+    <!-- FUNIL -->
+    <section class="screen" id="scr-funil" aria-label="Funil de vendas">
+      <h1>Funil de vendas</h1>
+      <p class="sub">Cada lead em uma etapa. Avance, volte ou abra o lead para ver o histórico, anotar e chamar no WhatsApp.</p>
+      <input class="search" id="funil-search" type="search" placeholder="Buscar lead, empresa ou interesse" aria-label="Buscar no funil">
+      <div class="chips" id="funil-chips"></div>
+      <div id="funil-box"></div>
+    </section>
+
+    <!-- LEADS -->
+    <section class="screen" id="scr-leads" aria-label="Leads">
+      <h1>Leads</h1>
+      <p class="sub">Todo mundo que pediu orçamento ou chamou a empresa, com origem, interesse e valor estimado.</p>
+      <input class="search" id="leads-search" type="search" placeholder="Buscar por nome, empresa ou WhatsApp" aria-label="Buscar leads">
+      <div class="chips" id="leads-chips"></div>
+      <div id="leads-box"></div>
+      <h2 class="sec">Cadastrar lead na mão</h2>
+      <form class="card" id="lead-form">
+        <div class="field"><label for="lf-nome">Nome</label><input id="lf-nome" required placeholder="Ex.: Ana Paula" autocomplete="off"></div>
+        <div class="frow">
+          <div class="field"><label for="lf-empresa">Empresa</label><input id="lf-empresa" placeholder="Ex.: Loja da Ana" autocomplete="off"></div>
+          <div class="field"><label for="lf-valor">Valor estimado (R$)</label><input id="lf-valor" type="number" min="0" step="50" placeholder="1500"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="lf-origem">Origem</label>
+            <select id="lf-origem"><option>WhatsApp</option><option>Instagram</option><option>Site</option><option>Indicação</option><option>Google</option></select>
+          </div>
+          <div class="field"><label for="lf-interesse">Interesse</label><input id="lf-interesse" placeholder="Ex.: orçamento" autocomplete="off"></div>
+        </div>
+        <button type="submit" class="submit">Adicionar ao funil</button>
+      </form>
+    </section>
+
+    <!-- CAPTAÇÃO -->
+    <section class="screen" id="scr-captacao" aria-label="Página de captação">
+      <h1>Página de captação</h1>
+      <p class="sub">É a página que a sua empresa divulga no Instagram, no Google e no WhatsApp. Preencha como se fosse um cliente e veja o lead cair no funil na hora, com a automação de boas-vindas.</p>
+      <form class="card" id="cap-form">
+        <div class="field"><label for="cf-nome">Seu nome</label><input id="cf-nome" required placeholder="Como podemos te chamar?" autocomplete="off"></div>
+        <div class="field"><label for="cf-empresa">Sua empresa</label><input id="cf-empresa" placeholder="Nome do seu negócio" autocomplete="off"></div>
+        <div class="frow">
+          <div class="field"><label for="cf-origem">Como conheceu a gente?</label>
+            <select id="cf-origem"><option>Instagram</option><option>Google</option><option>Indicação</option><option>Site</option><option>WhatsApp</option></select>
+          </div>
+          <div class="field"><label for="cf-valor">Quanto pensa em investir? (R$)</label><input id="cf-valor" type="number" min="0" step="50" placeholder="2000"></div>
+        </div>
+        <div class="field"><label for="cf-interesse">O que você precisa?</label><input id="cf-interesse" placeholder="Ex.: um sistema para minha loja" autocomplete="off"></div>
+        <button type="submit" class="submit">Pedir orçamento</button>
+        <p class="hint" style="margin-top:10px">Na versão completa, esse formulário fica no link da sua empresa e o lead entra direto no CRM, com aviso para a equipe.</p>
+      </form>
+      <h2 class="sec">Canais de captação</h2>
+      <div id="channels-box"></div>
+    </section>
+
+    <!-- AUTOMAÇÃO -->
+    <section class="screen" id="scr-automacao" aria-label="Automações">
+      <h1>Automação</h1>
+      <p class="sub">Mensagens e tarefas que o sistema faz sozinho para nenhum lead esfriar. Ligue, desligue e teste cada fluxo.</p>
+      <div id="flows-box"></div>
+      <h2 class="sec">Mensagens prontas</h2>
+      <div class="card" id="templates-box"></div>
+      <h2 class="sec">O que a automação já fez</h2>
+      <div class="card" id="log-box"></div>
+      <p class="hint">Na versão completa, o WhatsApp é o número da sua empresa, pela API oficial, com limite de mensagens por plano. Nada é enviado nesta demonstração.</p>
+    </section>
+
+    <!-- RELATÓRIOS -->
+    <section class="screen" id="scr-relatorios" aria-label="Relatórios">
+      <h1>Relatórios</h1>
+      <p class="sub">Quanto entrou, quanto virou venda e qual canal traz o cliente que compra.</p>
+      <div class="kpis" id="rep-kpis"></div>
+      <div class="cols">
+        <div>
+          <h2 class="sec">Conversão por origem</h2>
+          <div class="card" id="rep-origins"></div>
+          <h2 class="sec">Funil do mês</h2>
+          <div class="card" id="rep-funnel"></div>
+        </div>
+        <div>
+          <h2 class="sec">Por vendedor</h2>
+          <div class="card" id="rep-sellers"></div>
+          <h2 class="sec">Resumo</h2>
+          <div class="card" id="rep-summary"></div>
+          <button type="button" class="ghost-btn" id="rep-copy">Copiar resumo do mês</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERSÃO COMPLETA -->
+    <section class="screen" id="scr-completa" aria-label="Versão completa">
+      <h1>Versão completa</h1>
+      <p class="sub">A demonstração mostra a ideia. A completa é feita para a sua empresa, com nome, logo e cores próprios.</p>
+      <div class="card" id="full-box"></div>
+      <p class="hint">Volte ao portfólio e toque em “Quero comprar / pedir orçamento” no cartão do CRM para receber a mensagem pronta.</p>
+    </section>
+  </main>
+
+  <!-- Sem menu embaixo: as três barras na superior esquerda abrem o menu lateral -->
+</div>
+
+<!-- MENU -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="backdrop" id="drawer-backdrop" type="button" aria-label="Fechar o menu"></button>
+  <div class="panel" role="dialog" aria-label="Menu do CRM">
+    <div class="panel-head">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-6.2 7.2V19l-3.6 2v-9.8L4 4z"/></svg></span>
+      <div><b>CRM de Captação</b><span>e Automação · demonstração</span></div>
+      <button class="panel-close" id="drawer-close" type="button" aria-label="Fechar o menu">✕</button>
+    </div>
+    <nav class="menu" id="menu"></nav>
+    <p class="panel-foot">Empresa e clientes fictícios.<br>Nada aqui envia mensagem de verdade.</p>
+  </div>
+</div>
+
+<!-- DETALHE DO LEAD -->
+<div class="sheet-back" id="sheet-back" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Detalhe do lead">
+    <div class="grip"></div>
+    <div id="sheet-content"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var STAGES=[
+    {id:'novo',nome:'Novo',cor:'#0ea5c6'},
+    {id:'contato',nome:'Em contato',cor:'#38bdf8'},
+    {id:'proposta',nome:'Proposta',cor:'#a78bfa'},
+    {id:'negociacao',nome:'Negociação',cor:'#f5a400'},
+    {id:'ganho',nome:'Ganho',cor:'#2dd4a8'},
+    {id:'perdido',nome:'Perdido',cor:'#64748b'}
+  ];
+  function stage(id){ for(var i=0;i<STAGES.length;i++) if(STAGES[i].id===id) return STAGES[i]; return STAGES[0]; }
+  function stageIdx(id){ for(var i=0;i<STAGES.length;i++) if(STAGES[i].id===id) return i; return 0; }
+  var AVC=['#0ea5c6','#2563eb','#7c3aed','#db2777','#ea580c','#0a7a5e','#b45309','#0891b2'];
+  var leads=[
+    {id:1,nome:'Mariana Costa',empresa:'Clínica Vida Plena',origem:'Instagram',interesse:'Agendamento online',valor:2400,etapa:'negociacao',quente:true,vendedor:'Mayk',quando:'há 20 min',hist:[['Lead chegou pelo Instagram','hoje 09:12'],['Automação enviou as boas-vindas no WhatsApp','hoje 09:12'],['Proposta enviada: agendamento + lembretes','ontem 16:40'],['Pediu para fechar com desconto no primeiro mês','hoje 10:05']]},
+    {id:2,nome:'Roberto Almeida',empresa:'Mercadinho Bom Preço',origem:'Indicação',interesse:'Sistema de estoque e vendas',valor:3900,etapa:'proposta',quente:true,vendedor:'Mayk',quando:'há 1 h',hist:[['Indicação de um cliente atual','segunda'],['Conversa no WhatsApp: quer controlar validade','segunda'],['Proposta enviada','ontem 11:20']]},
+    {id:3,nome:'Juliana Prado',empresa:'Barbearia do Zé',origem:'WhatsApp',interesse:'Agendamento para barbearia',valor:1500,etapa:'contato',quente:false,vendedor:'Equipe',quando:'há 2 h',hist:[['Chamou no WhatsApp pedindo preço','hoje 08:31'],['Automação respondeu com os planos','hoje 08:31']]},
+    {id:4,nome:'Carlos Menezes',empresa:'Autopeças Central',origem:'Google',interesse:'Catálogo online',valor:2100,etapa:'novo',quente:true,vendedor:'Mayk',quando:'há 12 min',hist:[['Preencheu a página de captação pelo Google','hoje 10:18'],['Automação enviou as boas-vindas no WhatsApp','hoje 10:18']]},
+    {id:5,nome:'Fernanda Lima',empresa:'Loja Flor de Lis',origem:'Instagram',interesse:'Catálogo + arte dos produtos',valor:1800,etapa:'proposta',quente:false,vendedor:'Equipe',quando:'ontem',hist:[['Lead chegou pelo Instagram','quarta'],['Viu a demonstração do catálogo','quinta'],['Proposta enviada','ontem 15:02']]},
+    {id:6,nome:'Paulo Sérgio',empresa:'Pizzaria Forno Alto',origem:'Site',interesse:'Cardápio digital',valor:1200,etapa:'contato',quente:false,vendedor:'Mayk',quando:'ontem',hist:[['Formulário do site preenchido','ontem 19:44'],['Retorno agendado pela automação','ontem 19:44']]},
+    {id:7,nome:'Aline Rodrigues',empresa:'Studio Aline Beauty',origem:'Instagram',interesse:'Agendamento + fidelidade',valor:1600,etapa:'ganho',quente:false,vendedor:'Equipe',quando:'segunda',hist:[['Lead chegou pelo Instagram','semana passada'],['Proposta aceita e primeiro pagamento feito','segunda']]},
+    {id:8,nome:'Diego Ferreira',empresa:'Oficina DF Motors',origem:'Indicação',interesse:'Gestão e ordens de serviço',valor:3200,etapa:'ganho',quente:false,vendedor:'Mayk',quando:'sexta',hist:[['Indicação de um cliente atual','semana passada'],['Demonstração feita na oficina','quinta'],['Fechou o plano completo','sexta']]},
+    {id:9,nome:'Beatriz Nunes',empresa:'Pet Shop Amigo Fiel',origem:'Google',interesse:'Agendamento de banho e tosa',valor:1400,etapa:'novo',quente:false,vendedor:'Equipe',quando:'há 40 min',hist:[['Preencheu a página de captação pelo Google','hoje 09:50']]},
+    {id:10,nome:'Marcos Vinícius',empresa:'Academia Corpo Livre',origem:'Site',interesse:'Automação no WhatsApp',valor:2700,etapa:'negociacao',quente:false,vendedor:'Mayk',quando:'ontem',hist:[['Formulário do site preenchido','terça'],['Proposta enviada','quarta'],['Está comparando com outro fornecedor','ontem']]},
+    {id:11,nome:'Tatiane Rocha',empresa:'Doceria Sabor & Arte',origem:'WhatsApp',interesse:'Catálogo de encomendas',valor:950,etapa:'perdido',quente:false,vendedor:'Equipe',quando:'semana passada',hist:[['Chamou no WhatsApp','semana passada'],['Achou o valor alto neste momento','semana passada'],['Automação marcou retorno em 30 dias','semana passada']]}
+  ];
+  var tasks=[
+    {id:1,titulo:'Ligar para Mariana Costa',meta:'Clínica Vida Plena · fechar a negociação',quando:'11:00',done:false,leadId:1},
+    {id:2,titulo:'Responder Carlos Menezes',meta:'Autopeças Central · lead novo do Google',quando:'agora',done:false,leadId:4},
+    {id:3,titulo:'Cobrar retorno da proposta',meta:'Mercadinho Bom Preço · enviada ontem',quando:'14:30',done:false,leadId:2},
+    {id:4,titulo:'Enviar demonstração do agendamento',meta:'Barbearia do Zé · pelo WhatsApp',quando:'16:00',done:true,leadId:3}
+  ];
+  var flows=[
+    {id:'boas',nome:'Boas-vindas no WhatsApp',meta:'Lead novo entra e recebe na hora: saudação, o que a empresa faz e pergunta o que ele precisa.',canal:'WhatsApp',on:true,enviadas:128,respostas:86,cor:'#0a7a5e',icon:'<path d="M21 12a9 9 0 1 1-4.4-7.6L21 3l-1.2 4.2c.8 1.4 1.2 3 1.2 4.8z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 3 1.5c-.3 1.7-1.7 2.5-3.5 2.5-4.5 0-8.5-4-8.5-8.5 0-1.8.8-3.2 2.5-3.5L10 9l-1.5 1.5z"/>'},
+    {id:'retorno',nome:'Lembrete de retorno em 24 h',meta:'Lead sem resposta em um dia recebe um lembrete gentil e a equipe ganha uma tarefa.',canal:'WhatsApp + tarefa',on:true,enviadas:64,respostas:31,cor:'#2563eb',icon:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'},
+    {id:'frio',nome:'Lead esfriando (3 dias)',meta:'Quem parou de responder recebe uma mensagem com um benefício e volta para a lista de retorno.',canal:'WhatsApp',on:true,enviadas:42,respostas:15,cor:'#7c3aed',icon:'<path d="M12 3v18M5 7l14 10M19 7L5 17"/>'},
+    {id:'proposta',nome:'Follow-up da proposta',meta:'Proposta enviada e sem resposta em 2 dias: mensagem pronta + tarefa para o vendedor.',canal:'WhatsApp + tarefa',on:false,enviadas:27,respostas:12,cor:'#b45309',icon:'<path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'},
+    {id:'pos',nome:'Pós-venda e indicação',meta:'7 dias depois de fechar: pergunta se está tudo bem e pede indicação de outro negócio.',canal:'WhatsApp',on:true,enviadas:18,respostas:11,cor:'#db2777',icon:'<path d="M12 20.5S4 15.6 4 9.9A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z"/>'}
+  ];
+  var templates=[
+    {nome:'Primeiro contato',texto:'Olá, {nome}! Aqui é da nossa equipe. Vi que você pediu orçamento de {interesse}. Posso te mostrar como funciona em 2 minutos?'},
+    {nome:'Proposta enviada',texto:'{nome}, te enviei a proposta de {interesse} aqui no WhatsApp. Qualquer dúvida, me chama que eu explico item por item.'},
+    {nome:'Retorno gentil',texto:'Oi, {nome}, tudo bem? Passando para saber se conseguiu ver a proposta. Se quiser, ajusto o plano para o seu momento.'}
+  ];
+  var log=[
+    {texto:'<b>Boas-vindas</b> enviadas para Carlos Menezes (Autopeças Central)',quando:'10:18'},
+    {texto:'<b>Tarefa criada:</b> responder Carlos Menezes — lead novo do Google',quando:'10:18'},
+    {texto:'<b>Boas-vindas</b> enviadas para Beatriz Nunes (Pet Shop Amigo Fiel)',quando:'09:50'},
+    {texto:'<b>Lembrete de retorno</b> enviado para Paulo Sérgio (Pizzaria Forno Alto)',quando:'09:00'},
+    {texto:'<b>Pós-venda</b> enviado para Aline Rodrigues (Studio Aline Beauty)',quando:'ontem'}
+  ];
+  var channels=[
+    {nome:'Página de captação',meta:'Link para divulgar no Instagram, no Google e no status do WhatsApp',leads:46},
+    {nome:'Instagram',meta:'Quem chama no direct ou toca no link da bio cai no funil',leads:38},
+    {nome:'WhatsApp da empresa',meta:'Conversa nova vira lead com origem marcada',leads:31},
+    {nome:'Site',meta:'Formulário de orçamento do site, direto no CRM',leads:22},
+    {nome:'Indicação',meta:'Cliente indica e o lead entra com o nome de quem indicou',leads:15}
+  ];
+  var FULL=[
+    'Página de captação com o nome, a logo e as cores da sua empresa, para divulgar onde quiser',
+    'Leads do Instagram, do Google, do site e do WhatsApp caindo no mesmo funil',
+    'Funil de vendas com etapas do seu jeito, valor estimado e responsável por cada lead',
+    'Tarefas e lembretes de retorno para nenhum lead ficar esquecido',
+    'Automações no WhatsApp da empresa (API oficial): boas-vindas, lembrete, lead esfriando, follow-up da proposta e pós-venda',
+    'Mensagens prontas com o nome do cliente e o interesse dele',
+    'Histórico completo de cada lead: conversas, propostas, notas e tarefas',
+    'Relatórios de conversão por origem e por vendedor, com o valor em negociação',
+    'Equipe com login próprio e permissões: cada vendedor vê os seus leads',
+    'Dados salvos na conta da empresa, com cópia de segurança e acesso no celular e no computador'
+  ];
+  var nextId=12, nextTask=5;
+  var funilFilter='todas', leadsFilter='todas';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function money(v){ return 'R$ '+(Number(v)||0).toLocaleString('pt-BR'); }
+  function initials(nome){ var p=String(nome||'?').trim().split(/\s+/); return ((p[0]||'')[0]||'')+((p[1]||'')[0]||''); }
+  function avColor(id){ return AVC[Math.abs(id)%AVC.length]; }
+  var toastT=null;
+  function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ el.classList.remove('on'); },2800); }
+  function copyText(t,ok){
+    function done(){ toast(ok); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){ toast(t); }); }
+    else toast(t);
+  }
+
+  /* ---------- cálculos ---------- */
+  function byStage(id){ return leads.filter(function(l){ return l.etapa===id; }); }
+  function sum(list){ return list.reduce(function(a,l){ return a+(Number(l.valor)||0); },0); }
+  function abertos(){ return leads.filter(function(l){ return l.etapa!=='ganho'&&l.etapa!=='perdido'; }); }
+  function conversao(){ var g=byStage('ganho').length, p=byStage('perdido').length; return (g+p)?Math.round(g/(g+p)*100):0; }
+
+  /* ---------- início ---------- */
+  function renderInicio(){
+    var pend=tasks.filter(function(t){ return !t.done; }).length;
+    $('kpis').innerHTML=
+      '<div class="kpi"><b>'+leads.length+'</b><span>leads no funil<br><span class="up">+4 esta semana</span></span></div>'+
+      '<div class="kpi"><b>'+money(sum(abertos()))+'</b><span>em negociação agora</span></div>'+
+      '<div class="kpi"><b>'+conversao()+'%</b><span>de conversão<br>(ganhos ÷ fechados)</span></div>'+
+      '<div class="kpi warn"><b>'+pend+'</b><span>retornos pendentes hoje</span></div>';
+    var max=Math.max.apply(null,STAGES.map(function(s){ return byStage(s.id).length; }).concat([1]));
+    $('funnel-box').innerHTML=STAGES.map(function(s){
+      var list=byStage(s.id);
+      return '<div class="funnel-row"><span class="fl">'+s.nome+'</span><span class="funnel-bar"><i style="width:'+Math.round(list.length/max*100)+'%;background:'+s.cor+'"></i></span><span class="fv">'+list.length+' · '+money(sum(list))+'</span></div>';
+    }).join('');
+    var origens={};
+    leads.forEach(function(l){ origens[l.origem]=(origens[l.origem]||0)+1; });
+    var omax=Math.max.apply(null,Object.keys(origens).map(function(k){ return origens[k]; }).concat([1]));
+    $('origins-box').innerHTML=Object.keys(origens).sort(function(a,b){ return origens[b]-origens[a]; }).map(function(k){
+      return '<div class="bar-row"><span class="bl">'+esc(k)+'</span><span class="bar-track"><i style="width:'+Math.round(origens[k]/omax*100)+'%"></i></span><span class="bv">'+origens[k]+' leads</span></div>';
+    }).join('');
+    $('tasks-box').innerHTML=tasks.length?tasks.map(function(t){
+      return '<div class="task'+(t.done?' done':'')+'"><button type="button" class="check" data-task="'+t.id+'" aria-label="'+(t.done?'Reabrir':'Concluir')+' a tarefa: '+esc(t.titulo)+'">'+(t.done?'✓':'')+'</button><div class="info"><div class="name">'+esc(t.titulo)+'</div><div class="meta">'+esc(t.meta)+'</div></div><span class="when">'+esc(t.quando)+'</span></div>';
+    }).join(''):'<div class="empty">Nenhum retorno para hoje. Tudo em dia.</div>';
+    var hot=leads.filter(function(l){ return l.quente&&l.etapa!=='ganho'&&l.etapa!=='perdido'; });
+    $('hot-box').innerHTML=hot.length?hot.map(leadRow).join(''):'<div class="empty">Nenhum lead quente agora.</div>';
+  }
+  function leadRow(l){
+    var s=stage(l.etapa);
+    return '<button type="button" class="row" data-lead="'+l.id+'"><span class="av" style="background:'+avColor(l.id)+'">'+esc(initials(l.nome).toUpperCase())+'</span><span class="info"><span class="name">'+esc(l.nome)+(l.quente?' <span class="tag hot">QUENTE</span>':'')+'</span><span class="meta">'+esc(l.empresa)+' · '+esc(l.interesse)+'<br>'+esc(l.origem)+' · '+esc(s.nome)+' · '+esc(l.quando)+'</span></span><span class="side"><b>'+money(l.valor)+'</b><span>'+esc(l.vendedor)+'</span></span></button>';
+  }
+
+  /* ---------- funil ---------- */
+  function renderFunilChips(){
+    var all=[{id:'todas',nome:'Todas'}].concat(STAGES);
+    $('funil-chips').innerHTML=all.map(function(s){
+      var n=s.id==='todas'?leads.length:byStage(s.id).length;
+      return '<button type="button" class="chip'+(funilFilter===s.id?' on':'')+'" data-ffilter="'+s.id+'">'+s.nome+' ('+n+')</button>';
+    }).join('');
+  }
+  function renderFunil(){
+    renderFunilChips();
+    var q=($('funil-search').value||'').toLowerCase().trim();
+    function match(l){ return !q||(l.nome+' '+l.empresa+' '+l.interesse+' '+l.origem).toLowerCase().indexOf(q)>-1; }
+    var html='';
+    STAGES.forEach(function(s){
+      if(funilFilter!=='todas'&&funilFilter!==s.id) return;
+      var list=byStage(s.id).filter(match);
+      html+='<div class="stage-head"><i style="background:'+s.cor+'"></i><b>'+s.nome+'</b><span>'+list.length+(list.length===1?' lead':' leads')+'</span><span class="sum">'+money(sum(list))+'</span></div>';
+      if(!list.length){ html+='<div class="empty">Nenhum lead nesta etapa.</div>'; return; }
+      html+=list.map(function(l){
+        var i=stageIdx(l.etapa);
+        var actions='';
+        if(l.etapa==='ganho'||l.etapa==='perdido'){
+          actions='<button type="button" class="btn-ghost" data-move="'+l.id+':contato">Reabrir lead</button>';
+        }else{
+          if(i>0) actions+='<button type="button" class="btn-ghost" data-move="'+l.id+':'+STAGES[i-1].id+'">← '+STAGES[i-1].nome+'</button>';
+          if(i<3) actions+='<button type="button" class="btn-acc" data-move="'+l.id+':'+STAGES[i+1].id+'">Avançar → '+STAGES[i+1].nome+'</button>';
+          if(l.etapa==='negociacao') actions+='<button type="button" class="btn-green" data-move="'+l.id+':ganho">Ganho</button><button type="button" class="btn-red" data-move="'+l.id+':perdido">Perdido</button>';
+        }
+        return '<div class="lead-card"><button type="button" class="lead-top" data-lead="'+l.id+'"><span class="av" style="background:'+avColor(l.id)+'">'+esc(initials(l.nome).toUpperCase())+'</span><span class="info" style="flex:1;min-width:0"><span class="name" style="font-size:14px;font-weight:800;display:flex;gap:7px;flex-wrap:wrap;align-items:center">'+esc(l.nome)+(l.quente?' <span class="tag hot">QUENTE</span>':'')+'</span><span class="meta" style="font-size:11.5px;color:var(--dim);display:block;margin-top:3px;line-height:1.5">'+esc(l.empresa)+' · '+esc(l.interesse)+'<br>'+esc(l.origem)+' · '+esc(l.quando)+' · '+esc(l.vendedor)+'</span></span><span class="side" style="text-align:right"><b style="font-family:Sora,sans-serif">'+money(l.valor)+'</b></span></button><div class="lead-actions">'+actions+'</div></div>';
+      }).join('');
+    });
+    $('funil-box').innerHTML=html||'<div class="empty">Nada encontrado com essa busca.</div>';
+  }
+
+  /* ---------- leads ---------- */
+  function renderLeads(){
+    var origens=['todas'];
+    leads.forEach(function(l){ if(origens.indexOf(l.origem)<0) origens.push(l.origem); });
+    $('leads-chips').innerHTML=origens.map(function(o){
+      var n=o==='todas'?leads.length:leads.filter(function(l){ return l.origem===o; }).length;
+      return '<button type="button" class="chip'+(leadsFilter===o?' on':'')+'" data-lfilter="'+esc(o)+'">'+(o==='todas'?'Todas as origens':esc(o))+' ('+n+')</button>';
+    }).join('');
+    var q=($('leads-search').value||'').toLowerCase().trim();
+    var list=leads.filter(function(l){
+      if(leadsFilter!=='todas'&&l.origem!==leadsFilter) return false;
+      return !q||(l.nome+' '+l.empresa+' '+l.interesse+' '+l.origem).toLowerCase().indexOf(q)>-1;
+    });
+    $('leads-box').innerHTML=list.length?list.map(leadRow).join(''):'<div class="empty">Nenhum lead encontrado. Cadastre um abaixo ou teste a página de captação.</div>';
+  }
+
+  /* ---------- captação ---------- */
+  function renderChannels(){
+    $('channels-box').innerHTML=channels.map(function(c){
+      return '<div class="row" style="cursor:default"><span class="av" style="background:linear-gradient(145deg,var(--acc),var(--acc2))"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-6.2 7.2V19l-3.6 2v-9.8L4 4z"/></svg></span><span class="info"><span class="name">'+esc(c.nome)+'</span><span class="meta">'+esc(c.meta)+'</span></span><span class="side"><b>'+c.leads+'</b><span>leads no mês</span></span></div>';
+    }).join('');
+  }
+
+  /* ---------- automação ---------- */
+  function renderFlows(){
+    $('flows-box').innerHTML=flows.map(function(f){
+      return '<div class="flow"><span class="fic" style="background:'+f.cor+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+f.icon+'</svg></span><div class="info"><div class="name">'+esc(f.nome)+' <span class="tag'+(f.on?'':' amber')+'">'+(f.on?'LIGADO':'DESLIGADO')+'</span></div><div class="meta">'+esc(f.meta)+'</div><div class="stats">'+esc(f.canal)+' · '+f.enviadas+' enviadas · <b>'+f.respostas+' respostas</b></div><button type="button" class="flow-test" data-flow-test="'+f.id+'">Testar este fluxo</button></div><button type="button" class="toggle'+(f.on?' on':'')+'" data-flow-toggle="'+f.id+'" role="switch" aria-checked="'+(f.on?'true':'false')+'" aria-label="'+(f.on?'Desligar':'Ligar')+' a automação '+esc(f.nome)+'"></button></div>';
+    }).join('');
+    $('templates-box').innerHTML=templates.map(function(t,i){
+      return '<div style="margin-bottom:14px"><b style="font-size:13.5px">'+esc(t.nome)+'</b><div class="msg-box">'+esc(t.texto)+'</div><button type="button" class="flow-test" data-template="'+i+'">Copiar mensagem</button></div>';
+    }).join('');
+    $('log-box').innerHTML=log.map(function(x){
+      return '<div class="log-item"><span class="dot"></span><span class="info">'+x.texto+'</span><span class="when">'+esc(x.quando)+'</span></div>';
+    }).join('');
+  }
+
+  /* ---------- relatórios ---------- */
+  function renderRelatorios(){
+    var ganhos=byStage('ganho'), perdidos=byStage('perdido');
+    $('rep-kpis').innerHTML=
+      '<div class="kpi"><b>'+money(sum(ganhos))+'</b><span>vendido no mês<br>'+ganhos.length+' clientes fechados</span></div>'+
+      '<div class="kpi"><b>'+money(sum(abertos()))+'</b><span>em negociação<br>'+abertos().length+' leads abertos</span></div>'+
+      '<div class="kpi"><b>'+conversao()+'%</b><span>de conversão<br>'+perdidos.length+' perdido(s) no mês</span></div>'+
+      '<div class="kpi"><b>'+(ganhos.length?money(Math.round(sum(ganhos)/ganhos.length)):'R$ 0')+'</b><span>ticket médio<br>por cliente fechado</span></div>';
+    var origens={};
+    leads.forEach(function(l){
+      if(!origens[l.origem]) origens[l.origem]={total:0,ganho:0,valor:0};
+      origens[l.origem].total++;
+      if(l.etapa==='ganho'){ origens[l.origem].ganho++; origens[l.origem].valor+=Number(l.valor)||0; }
+    });
+    $('rep-origins').innerHTML=Object.keys(origens).sort(function(a,b){ return origens[b].total-origens[a].total; }).map(function(k){
+      var o=origens[k], pct=o.total?Math.round(o.ganho/o.total*100):0;
+      return '<div class="bar-row"><span class="bl">'+esc(k)+'</span><span class="bar-track"><i style="width:'+Math.max(pct,4)+'%"></i></span><span class="bv">'+o.ganho+'/'+o.total+' · '+pct+'%</span></div>';
+    }).join('')+'<p class="hint" style="text-align:left;margin:10px 0 0">Indicação e Instagram costumam fechar mais: é onde vale investir primeiro.</p>';
+    var max=Math.max.apply(null,STAGES.map(function(s){ return byStage(s.id).length; }).concat([1]));
+    $('rep-funnel').innerHTML=STAGES.map(function(s){
+      var list=byStage(s.id);
+      return '<div class="funnel-row"><span class="fl">'+s.nome+'</span><span class="funnel-bar"><i style="width:'+Math.round(list.length/max*100)+'%;background:'+s.cor+'"></i></span><span class="fv">'+list.length+' · '+money(sum(list))+'</span></div>';
+    }).join('');
+    var vend={};
+    leads.forEach(function(l){
+      if(!vend[l.vendedor]) vend[l.vendedor]={abertos:0,ganho:0,valor:0};
+      if(l.etapa==='ganho'){ vend[l.vendedor].ganho++; vend[l.vendedor].valor+=Number(l.valor)||0; }
+      else if(l.etapa!=='perdido') vend[l.vendedor].abertos++;
+    });
+    $('rep-sellers').innerHTML=Object.keys(vend).map(function(k){
+      var v=vend[k];
+      return '<div class="rep-line"><span><b style="color:var(--text)">'+esc(k)+'</b><br>'+v.abertos+' em aberto · '+v.ganho+' fechado(s)</span><b>'+money(v.valor)+'</b></div>';
+    }).join('');
+    var enviadas=flows.reduce(function(a,f){ return a+f.enviadas; },0);
+    var respostas=flows.reduce(function(a,f){ return a+f.respostas; },0);
+    $('rep-summary').innerHTML=
+      '<div class="rep-line"><span>Leads captados no mês</span><b>'+leads.length+'</b></div>'+
+      '<div class="rep-line"><span>Mensagens automáticas enviadas</span><b>'+enviadas+'</b></div>'+
+      '<div class="rep-line"><span>Respostas às automações</span><b>'+respostas+'</b></div>'+
+      '<div class="rep-line"><span>Retornos pendentes hoje</span><b>'+tasks.filter(function(t){ return !t.done; }).length+'</b></div>'+
+      '<div class="rep-line"><span>Tempo até a primeira resposta</span><b>na hora</b></div>';
+  }
+
+  function renderFull(){
+    $('full-box').innerHTML=FULL.map(function(x){
+      return '<div class="log-item"><span class="dot"></span><span class="info" style="color:var(--text);font-size:13.5px">'+esc(x)+'</span></div>';
+    }).join('');
+  }
+  function renderAll(){ renderInicio(); renderFunil(); renderLeads(); renderChannels(); renderFlows(); renderRelatorios(); }
+
+  /* ---------- navegação ---------- */
+  var TITLES={inicio:'Capte, responda e venda sem perder lead',funil:'Funil de vendas',leads:'Leads captados',captacao:'Página de captação',automacao:'Automações de retorno',relatorios:'Relatórios do mês',completa:'Versão completa'};
+  function go(id){
+    var screens=document.querySelectorAll('.screen');
+    for(var i=0;i<screens.length;i++) screens[i].classList.remove('on');
+    var el=$('scr-'+id); if(el) el.classList.add('on');
+    $('brand-sub').textContent=TITLES[id]||TITLES.inicio;
+    $('body').scrollTop=0;
+    closeDrawer();
+    var items=document.querySelectorAll('#menu [data-go]');
+    for(var k=0;k<items.length;k++) items[k].classList.toggle('active',items[k].getAttribute('data-go')===id);
+  }
+  var MENU=[
+    {sec:'VENDAS'},
+    {id:'inicio',nome:'Início',icon:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/>'},
+    {id:'funil',nome:'Funil de vendas',icon:'<path d="M4 4h16l-6.2 7.2V19l-3.6 2v-9.8L4 4z"/>'},
+    {id:'leads',nome:'Leads',icon:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.3.7 2.2 2.1 2.6 4.1"/>'},
+    {sec:'CAPTAÇÃO E AUTOMAÇÃO'},
+    {id:'captacao',nome:'Página de captação',icon:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'},
+    {id:'automacao',nome:'Automação',icon:'<path d="M13 2.5L4.5 13.5H11L9.8 21.5 19 10h-6.5L13 2.5z"/>'},
+    {id:'relatorios',nome:'Relatórios',icon:'<path d="M5 20v-6M10 20V9M15 20v-9M20 20V5"/>'},
+    {sec:'SOBRE'},
+    {id:'completa',nome:'Versão completa',icon:'<path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7L12 3z"/>'}
+  ];
+  $('menu').innerHTML=MENU.map(function(m){
+    if(m.sec) return '<p class="menu-sec">'+m.sec+'</p>';
+    return '<button type="button" class="menu-item'+(m.id==='inicio'?' active':'')+'" data-go="'+m.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+m.icon+'</svg>'+m.nome+'<span class="chev">›</span></button>';
+  }).join('');
+  function openDrawer(){ $('drawer').classList.add('on'); $('drawer').setAttribute('aria-hidden','false'); }
+  function closeDrawer(){ $('drawer').classList.remove('on'); $('drawer').setAttribute('aria-hidden','true'); }
+  $('drawer-close').addEventListener('click',closeDrawer);
+  $('drawer-backdrop').addEventListener('click',closeDrawer);
+
+  /* ---------- detalhe do lead ---------- */
+  var openLeadId=null;
+  function findLead(id){ for(var i=0;i<leads.length;i++) if(leads[i].id===id) return leads[i]; return null; }
+  function waMsg(l){
+    return 'Olá, '+l.nome.split(' ')[0]+'! Aqui é da nossa equipe. Vi que você tem interesse em '+l.interesse.toLowerCase()+'. Posso te mostrar como funciona e te passar o valor?';
+  }
+  function openLead(id){
+    var l=findLead(id); if(!l) return;
+    openLeadId=id;
+    var s=stage(l.etapa);
+    $('sheet-content').innerHTML=
+      '<div class="sheet-head"><span class="av" style="background:'+avColor(l.id)+'">'+esc(initials(l.nome).toUpperCase())+'</span><div style="min-width:0"><b>'+esc(l.nome)+'</b><span>'+esc(l.empresa)+' · '+esc(l.interesse)+'<br>Origem: '+esc(l.origem)+' · '+esc(l.quando)+' · responsável: '+esc(l.vendedor)+'</span></div><button type="button" class="sheet-close" id="sheet-close" aria-label="Fechar o lead">✕</button></div>'+
+      '<div class="rep-line"><span>Valor estimado</span><b>'+money(l.valor)+'</b></div>'+
+      '<div class="rep-line"><span>Etapa atual</span><b style="color:'+s.cor+'">'+s.nome+'</b></div>'+
+      '<h2 class="sec">Mudar de etapa</h2><div class="stage-pick">'+STAGES.map(function(st){
+        return '<button type="button" class="chip'+(st.id===l.etapa?' on':'')+'" data-stage="'+st.id+'">'+st.nome+'</button>';
+      }).join('')+'</div>'+
+      '<h2 class="sec">Mensagem pronta de WhatsApp</h2><div class="msg-box">'+esc(waMsg(l))+'</div>'+
+      '<div class="lead-actions"><button type="button" class="btn-acc" id="lead-copy">Copiar mensagem</button><button type="button" class="btn-green" id="lead-send">Registrar envio</button></div>'+
+      '<h2 class="sec">Nova tarefa de retorno</h2><div class="frow"><div class="field"><label for="task-when">Quando</label><select id="task-when"><option>hoje 17:00</option><option>amanhã 09:00</option><option>amanhã 14:00</option><option>em 3 dias</option></select></div><div class="field"><label for="task-what">O quê</label><input id="task-what" placeholder="Ex.: ligar e fechar" autocomplete="off"></div></div>'+
+      '<button type="button" class="ghost-btn" id="task-add" style="margin-top:0">Agendar retorno</button>'+
+      '<h2 class="sec">Anotação</h2><div class="field"><textarea id="note-text" placeholder="Ex.: prefere falar depois das 18h"></textarea></div>'+
+      '<button type="button" class="ghost-btn" id="note-add" style="margin-top:0">Salvar anotação no histórico</button>'+
+      '<h2 class="sec">Histórico</h2><div class="timeline">'+l.hist.slice().reverse().map(function(h){
+        return '<div class="tl-item"><span class="dot"></span><span class="info">'+esc(h[0])+'</span><span class="when">'+esc(h[1])+'</span></div>';
+      }).join('')+'</div>';
+    $('sheet-back').classList.add('on'); $('sheet-back').setAttribute('aria-hidden','false');
+    $('sheet-close').addEventListener('click',closeLead);
+    var picks=document.querySelectorAll('[data-stage]');
+    for(var i=0;i<picks.length;i++) picks[i].addEventListener('click',function(){ moveLead(openLeadId,this.getAttribute('data-stage')); openLead(openLeadId); });
+    $('lead-copy').addEventListener('click',function(){ copyText(waMsg(l),'Mensagem copiada. É só colar no WhatsApp.'); });
+    $('lead-send').addEventListener('click',function(){
+      l.hist.push(['Mensagem de WhatsApp registrada no histórico','agora']);
+      toast('Envio registrado no histórico do lead');
+      openLead(openLeadId); renderAll();
+    });
+    $('task-add').addEventListener('click',function(){
+      var what=($('task-what').value||'').trim()||'Retornar para '+l.nome;
+      tasks.unshift({id:nextTask++,titulo:what,meta:l.empresa+' · '+l.interesse,quando:$('task-when').value.replace('hoje ',''),done:false,leadId:l.id});
+      l.hist.push(['Retorno agendado: '+what+' ('+$('task-when').value+')','agora']);
+      toast('Retorno agendado para '+l.nome.split(' ')[0]);
+      openLead(openLeadId); renderAll();
+    });
+    $('note-add').addEventListener('click',function(){
+      var txt=($('note-text').value||'').trim();
+      if(!txt){ toast('Escreva a anotação primeiro'); return; }
+      l.hist.push(['Nota: '+txt,'agora']);
+      toast('Anotação salva no histórico');
+      openLead(openLeadId);
+    });
+  }
+  function closeLead(){ $('sheet-back').classList.remove('on'); $('sheet-back').setAttribute('aria-hidden','true'); openLeadId=null; }
+  $('sheet-back').addEventListener('click',function(ev){ if(ev.target===this) closeLead(); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'){ closeLead(); closeDrawer(); } });
+
+  function moveLead(id,etapa){
+    var l=findLead(id); if(!l||l.etapa===etapa) return;
+    l.etapa=etapa; l.quando='agora';
+    l.hist.push(['Movido para a etapa '+stage(etapa).nome,'agora']);
+    if(etapa==='ganho') toast(l.nome.split(' ')[0]+' fechou. Venda registrada.');
+    else if(etapa==='perdido') toast('Lead marcado como perdido. A automação agenda retorno em 30 dias.');
+    else toast(l.nome.split(' ')[0]+' agora está em '+stage(etapa).nome);
+    renderAll();
+  }
+  function addLead(dados,viaCaptacao){
+    var l={id:nextId++,nome:dados.nome,empresa:dados.empresa||'Sem empresa informada',origem:dados.origem,interesse:dados.interesse||'Orçamento',valor:Number(dados.valor)||0,etapa:'novo',quente:viaCaptacao,vendedor:'Mayk',quando:'agora',
+      hist:[[viaCaptacao?'Preencheu a página de captação ('+dados.origem+')':'Cadastrado na mão pela equipe','agora']]};
+    leads.unshift(l);
+    var boas=flows[0];
+    if(boas.on){
+      boas.enviadas++;
+      l.hist.push(['Automação enviou as boas-vindas no WhatsApp','agora']);
+      log.unshift({texto:'<b>Boas-vindas</b> enviadas para '+esc(l.nome)+' ('+esc(l.empresa)+')',quando:'agora'});
+    }
+    tasks.unshift({id:nextTask++,titulo:'Responder '+l.nome,meta:l.empresa+' · lead novo de '+l.origem,quando:'agora',done:false,leadId:l.id});
+    renderAll();
+    return l;
+  }
+
+  /* ---------- cliques gerais ---------- */
+  document.addEventListener('click',function(ev){
+    var el=ev.target.closest?ev.target.closest('[data-go],[data-menu],[data-lead],[data-task],[data-move],[data-ffilter],[data-lfilter],[data-flow-toggle],[data-flow-test],[data-template]'):null;
+    if(!el) return;
+    if(el.hasAttribute('data-menu')){ openDrawer(); return; }
+    if(el.hasAttribute('data-go')){ go(el.getAttribute('data-go')); return; }
+    if(el.hasAttribute('data-lead')){ openLead(Number(el.getAttribute('data-lead'))); return; }
+    if(el.hasAttribute('data-task')){
+      var t=null; for(var i=0;i<tasks.length;i++) if(tasks[i].id===Number(el.getAttribute('data-task'))) t=tasks[i];
+      if(t){ t.done=!t.done; toast(t.done?'Retorno concluído':'Retorno reaberto'); renderAll(); }
+      return;
+    }
+    if(el.hasAttribute('data-move')){
+      var parts=el.getAttribute('data-move').split(':');
+      moveLead(Number(parts[0]),parts[1]);
+      return;
+    }
+    if(el.hasAttribute('data-ffilter')){ funilFilter=el.getAttribute('data-ffilter'); renderFunil(); return; }
+    if(el.hasAttribute('data-lfilter')){ leadsFilter=el.getAttribute('data-lfilter'); renderLeads(); return; }
+    if(el.hasAttribute('data-flow-toggle')){
+      var f=null; for(var j=0;j<flows.length;j++) if(flows[j].id===el.getAttribute('data-flow-toggle')) f=flows[j];
+      if(f){ f.on=!f.on; toast('Automação "'+f.nome+'" '+(f.on?'ligada':'desligada')); renderFlows(); }
+      return;
+    }
+    if(el.hasAttribute('data-flow-test')){
+      var fl=null; for(var k=0;k<flows.length;k++) if(flows[k].id===el.getAttribute('data-flow-test')) fl=flows[k];
+      if(fl){
+        if(!fl.on){ toast('Ligue o fluxo para testar'); return; }
+        fl.enviadas++;
+        log.unshift({texto:'<b>'+esc(fl.nome)+'</b> — teste enviado para o lead mais recente',quando:'agora'});
+        toast('Teste enviado. Veja no registro abaixo.');
+        renderFlows();
+      }
+      return;
+    }
+    if(el.hasAttribute('data-template')){
+      var tp=templates[Number(el.getAttribute('data-template'))];
+      if(tp) copyText(tp.texto,'Mensagem pronta copiada.');
+    }
+  });
+  $('funil-search').addEventListener('input',renderFunil);
+  $('leads-search').addEventListener('input',renderLeads);
+  $('lead-form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var l=addLead({nome:$('lf-nome').value.trim(),empresa:$('lf-empresa').value.trim(),origem:$('lf-origem').value,interesse:$('lf-interesse').value.trim(),valor:$('lf-valor').value},false);
+    this.reset();
+    toast(l.nome.split(' ')[0]+' entrou no funil, na etapa Novo');
+    go('funil');
+  });
+  $('cap-form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var l=addLead({nome:$('cf-nome').value.trim(),empresa:$('cf-empresa').value.trim(),origem:$('cf-origem').value,interesse:$('cf-interesse').value.trim(),valor:$('cf-valor').value},true);
+    this.reset();
+    toast('Lead captado. Boas-vindas enviadas e retorno agendado.');
+    go('funil');
+    setTimeout(function(){ openLead(l.id); },350);
+  });
+  $('rep-copy').addEventListener('click',function(){
+    var ganhos=byStage('ganho');
+    copyText('Resumo do mês — CRM de Captação e Automação\nLeads captados: '+leads.length+'\nEm negociação: '+money(sum(abertos()))+' ('+abertos().length+' leads)\nVendido: '+money(sum(ganhos))+' ('+ganhos.length+' clientes)\nConversão: '+conversao()+'%\nRetornos pendentes hoje: '+tasks.filter(function(t){ return !t.done; }).length,'Resumo do mês copiado.');
+  });
+
+  renderFull();
+  renderAll();
+})();
+</script>
+</body>
+</html>

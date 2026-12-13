@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Venda de Ingressos — demonstração</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;overflow-x:clip}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#120a1e;color:#f5effc;min-height:100vh}
+  button{font-family:inherit;cursor:pointer;min-height:40px}
+  input,select{font-family:inherit}
+  .app{max-width:640px;margin:0 auto;padding:0 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .hero{margin:0 -14px;padding:26px 18px 20px;background:radial-gradient(120% 160% at 85% -20%,#ff7a3d 0%,transparent 55%),radial-gradient(120% 150% at 0% 0%,#7c2bd6 0%,transparent 60%),linear-gradient(150deg,#2a1052,#160826);border-bottom:1px solid #3a2160}
+  .hero .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#ffd9c4;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+  .hero h1{font-size:27px;line-height:1.12;margin:12px 0 6px;letter-spacing:-.02em}
+  .hero p{margin:0;color:#d8c9f2;font-size:13.5px;line-height:1.55}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .hero-meta span{background:rgba(10,4,24,.45);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700}
+  .screen{display:none;padding-top:16px}
+  .screen.on{display:block}
+  h2.sec{font-size:16px;margin:4px 0 10px}
+  .card{background:#1d1133;border:1.5px solid #37215c;border-radius:18px;padding:15px;margin-bottom:11px}
+  .card h3{margin:0 0 5px;font-size:15px}
+  .dim{color:#b7a6d9;font-size:12.5px;line-height:1.55}
+  .lot{display:flex;gap:10px;align-items:center}
+  .lot .inf{flex:1;min-width:0}
+  .lot .price{font-size:17px;font-weight:800;color:#ffb37a;white-space:nowrap}
+  .lot .left{font-size:11px;font-weight:800;color:#7ee2b8}
+  .lot .left.low{color:#ff9d8a}
+  .stepper{display:flex;align-items:center;gap:8px;flex:none}
+  .stepper button{width:38px;height:38px;min-height:38px;border-radius:12px;border:1.5px solid #4a2f7d;background:#2a1a4d;color:#fff;font-size:19px;font-weight:800;padding:0}
+  .stepper button:disabled{opacity:.35}
+  .stepper b{min-width:20px;text-align:center;font-size:16px}
+  .bar{height:7px;border-radius:99px;background:#2a1a4d;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a3d,#e83e8c);border-radius:99px}
+  .field{margin-bottom:10px}
+  .field label{display:block;font-size:11.5px;font-weight:800;color:#b7a6d9;margin-bottom:4px}
+  .field input,.field select{width:100%;border:1.5px solid #37215c;background:#160b2a;border-radius:12px;padding:11px 12px;font-size:14px;color:#f5effc;min-height:44px}
+  .field input:focus,.field select:focus{outline:2px solid #e83e8c;border-color:transparent}
+  .row{display:flex;gap:8px}.row .field{flex:1;min-width:0}
+  .coupon{display:flex;gap:8px}
+  .coupon input{flex:1;min-width:0;text-transform:uppercase}
+  .btn{width:100%;border:0;border-radius:14px;background:linear-gradient(135deg,#ff7a3d,#e83e8c);color:#fff;font-weight:800;font-size:15px;padding:14px;min-height:50px}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.45}
+  .btn.ghost{background:#2a1a4d;border:1.5px solid #4a2f7d}
+  .btn.small{width:auto;padding:10px 14px;min-height:44px;font-size:13px;border-radius:12px;flex:none}
+  .sum-line{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;color:#d8c9f2}
+  .sum-line.total{border-top:1px dashed #4a2f7d;margin-top:6px;padding-top:11px;color:#fff;font-weight:800;font-size:16px}
+  .sum-line .off{color:#7ee2b8;font-weight:800}
+  .pixbox{text-align:center}
+  .qr{width:190px;height:190px;margin:8px auto;background:#fff;border-radius:16px;padding:12px;display:grid;place-items:center}
+  .qr svg{width:100%;height:100%;display:block}
+  .pixcode{word-break:break-all;background:#160b2a;border:1px dashed #4a2f7d;border-radius:12px;padding:11px;font-size:11.5px;color:#b7a6d9;line-height:1.6;text-align:left}
+  .timer{font-size:13px;font-weight:800;color:#ffb37a}
+  .ticket{background:#fff;color:#1c1030;border-radius:18px;padding:0;margin-bottom:12px;overflow:hidden}
+  .ticket .thead{background:linear-gradient(135deg,#7c2bd6,#e83e8c);color:#fff;padding:13px 15px}
+  .ticket .thead b{font-size:15px;display:block;line-height:1.25}
+  .ticket .thead span{font-size:11.5px;opacity:.92;font-weight:700}
+  .ticket .tbody{display:flex;gap:13px;padding:14px 15px;align-items:center}
+  .ticket .qr{width:104px;height:104px;margin:0;padding:7px;border:1.5px solid #e6def5;border-radius:12px;flex:none}
+  .ticket .tinf{flex:1;min-width:0;font-size:12.5px;line-height:1.65;color:#4a3a66}
+  .ticket .tinf b{color:#1c1030;font-size:13.5px}
+  .ticket .code{font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.06em}
+  .pill{display:inline-block;font-size:10px;font-weight:900;padding:4px 9px;border-radius:999px;background:#e2f7ec;color:#0a7a4e}
+  .pill.used{background:#fde8e2;color:#c2410c}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:11px}
+  .stat{background:#1d1133;border:1.5px solid #37215c;border-radius:15px;padding:11px 6px;text-align:center}
+  .stat b{font-size:17px;display:block;line-height:1.1}
+  .stat span{font-size:10px;color:#b7a6d9;font-weight:700;line-height:1.3;display:block;margin-top:3px}
+  .buyer{display:flex;gap:10px;align-items:center;background:#1d1133;border:1.5px solid #37215c;border-radius:15px;padding:12px;margin-bottom:8px}
+  .buyer .inf{flex:1;min-width:0}
+  .buyer b{font-size:13.5px;display:block;line-height:1.3}
+  .buyer .m{font-size:11.5px;color:#b7a6d9;margin-top:2px;line-height:1.5}
+  .check-result{border-radius:15px;padding:14px;font-size:14px;font-weight:700;line-height:1.55;margin-bottom:11px;display:none}
+  .check-result.ok{display:block;background:#0e3a28;border:1.5px solid #1faa6b;color:#a9f0cd}
+  .check-result.err{display:block;background:#3d1710;border:1.5px solid #c2500c;color:#ffc4ae}
+  .empty{text-align:center;color:#b7a6d9;font-size:13.5px;line-height:1.6;padding:26px 14px}
+  /* sem menu embaixo: três barras na superior direita abrem o menu */
+  .topbar{position:sticky;top:0;z-index:25;margin:0 -14px;padding:10px 14px;display:flex;align-items:center;gap:10px;background:rgba(18,8,32,.94);border-bottom:1px solid #37215c;backdrop-filter:blur(8px)}
+  .topbar b{font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .demo{font-size:10px;font-weight:900;letter-spacing:.06em;color:#ffd9c4;border:1px solid rgba(255,217,196,.45);border-radius:999px;padding:4px 8px}
+  .burger{flex:none;width:44px;height:44px;min-height:44px;border-radius:13px;border:1.5px solid #4a2f7d;background:#2a1a4d;color:#fff;display:grid;place-items:center;padding:0}
+  .burger svg{width:22px;height:22px}
+  .topmenu{display:none;position:sticky;top:65px;z-index:24;margin:10px 0 0;background:#1d1133;border:1.5px solid #37215c;border-radius:18px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .topmenu.open{display:block}
+  .topmenu button{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;color:#d8c9f2;font-size:15px;font-weight:800;text-align:left;padding:13px 12px;border-radius:13px;min-height:52px;position:relative}
+  .topmenu button svg{width:23px;height:23px;flex:none}
+  .topmenu button small{display:block;font-size:11.5px;font-weight:700;color:#b7a6d9;margin-top:1px}
+  .topmenu button.on{color:#fff;background:linear-gradient(135deg,#ff7a3d,#e83e8c)}
+  .topmenu button.on small{color:rgba(255,255,255,.85)}
+  .topmenu .bdg{margin-left:auto;background:#e83e8c;color:#fff;font-size:11px;font-weight:900;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
+  .topmenu button.on .bdg{background:#fff;color:#c2185b}
+  .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,14px);background:#f5effc;color:#1c1030;font-size:13px;font-weight:800;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:92%;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .note{font-size:11.5px;color:#8f7cb8;line-height:1.6;text-align:center;margin:14px 4px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <b>Noite Neon — Ingressos</b><span class="demo">DEMO</span>
+    <button type="button" class="burger" id="menuBtn" aria-label="Abrir o menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="topmenu" id="topMenu" aria-label="Menu do sistema de ingressos">
+    <button type="button" class="on" data-tab="evento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg><span>Comprar<small>Escolher ingresso e pagar no Pix</small></span></button>
+    <button type="button" data-tab="meus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Meus ingressos<small>QR Code para entrar no evento</small></span><span class="bdg" id="my-badge" hidden>0</span></button>
+    <button type="button" data-tab="portaria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg><span>Portaria<small>Conferir o QR Code na entrada</small></span></button>
+  </nav>
+
+  <header class="hero">
+    <span class="kicker">DEMO · EVENTO FICTÍCIO</span>
+    <h1>Noite Neon — Show ao vivo</h1>
+    <p>Ingressos com QR Code, pagamento no Pix e conferência na portaria, num sistema só.</p>
+    <div class="hero-meta">
+      <span>📅 Sáb, 20 de dez · 21h</span>
+      <span>📍 Espaço Aurora · Barueri/SP</span>
+      <span>🔞 18+</span>
+    </div>
+  </header>
+
+  <!-- EVENTO / COMPRAR -->
+  <section class="screen on" id="scr-evento">
+    <h2 class="sec">Escolha seu ingresso</h2>
+    <div id="lots"></div>
+    <div class="card">
+      <h3>Sobre o evento</h3>
+      <p class="dim" style="margin:0">Abertura dos portões às 20h. Show principal às 22h30, com DJ nos intervalos. Área de alimentação no local, estacionamento ao lado e entrada pela Rua das Palmeiras, 120.</p>
+    </div>
+    <div class="card">
+      <h3>Seus dados</h3>
+      <div class="field"><label for="buyer-name">Nome completo</label><input id="buyer-name" type="text" placeholder="Ex.: Ana Souza" autocomplete="name"></div>
+      <div class="row">
+        <div class="field"><label for="buyer-email">E-mail</label><input id="buyer-email" type="email" placeholder="voce@email.com" autocomplete="email"></div>
+        <div class="field"><label for="buyer-phone">WhatsApp</label><input id="buyer-phone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel"></div>
+      </div>
+      <div class="field" style="margin-bottom:0"><label for="coupon">Cupom de desconto</label>
+        <div class="coupon"><input id="coupon" type="text" placeholder="Ex.: NEON10"><button type="button" class="btn small ghost" id="coupon-btn">Aplicar</button></div>
+        <p class="dim" id="coupon-msg" style="margin:7px 0 0">Dica da demo: o cupom NEON10 dá 10% off.</p>
+      </div>
+    </div>
+    <div class="card" id="summary"></div>
+    <button type="button" class="btn" id="go-pay">Pagar com Pix</button>
+    <p class="note">Demonstração: nenhum pagamento de verdade é feito aqui.</p>
+  </section>
+
+  <!-- PIX -->
+  <section class="screen" id="scr-pix">
+    <h2 class="sec">Pague com Pix</h2>
+    <div class="card pixbox">
+      <div class="timer" id="pix-timer">⏱ Reserva válida por 10:00</div>
+      <div class="qr" id="pix-qr" aria-label="QR Code do Pix (demonstração)"></div>
+      <p class="dim" style="margin:0 0 10px">Aponte a câmera do banco para o QR Code<br>ou use o Pix copia e cola:</p>
+      <div class="pixcode" id="pix-code"></div>
+      <button type="button" class="btn ghost" id="pix-copy" style="margin-top:11px">Copiar código Pix</button>
+    </div>
+    <div class="card" id="pix-summary"></div>
+    <button type="button" class="btn" id="pix-paid">Já paguei (confirmar na demo)</button>
+    <button type="button" class="btn ghost" id="pix-back" style="margin-top:9px">Voltar e mudar o pedido</button>
+    <p class="note">Na versão completa, o Pix é de verdade e o ingresso libera sozinho quando o pagamento cai.</p>
+  </section>
+
+  <!-- MEUS INGRESSOS -->
+  <section class="screen" id="scr-meus">
+    <h2 class="sec">Meus ingressos</h2>
+    <div id="my-tickets"></div>
+    <p class="note">Apresente o QR Code na entrada. Cada ingresso vale uma única entrada.</p>
+  </section>
+
+  <!-- PORTARIA / PAINEL -->
+  <section class="screen" id="scr-portaria">
+    <h2 class="sec">Portaria e vendas</h2>
+    <div class="stats" id="panel-stats"></div>
+    <div class="card">
+      <h3>Conferir ingresso na entrada</h3>
+      <p class="dim" style="margin:0 0 10px">Digite o código do ingresso (ou toque em “Conferir” na lista abaixo). Na versão completa, a câmera lê o QR Code.</p>
+      <div class="coupon">
+        <input id="check-code" type="text" placeholder="Ex.: NN-7K2P9" style="flex:1;min-width:0;border:1.5px solid #37215c;background:#160b2a;border-radius:12px;padding:11px 12px;font-size:14px;color:#f5effc;min-height:44px;text-transform:uppercase">
+        <button type="button" class="btn small" id="check-btn">Conferir</button>
+      </div>
+    </div>
+    <div class="check-result" id="check-result" role="status"></div>
+    <h2 class="sec">Compradores</h2>
+    <div id="buyers"></div>
+  </section>
+</div>  <!-- Sem menu embaixo: as três barras na superior direita abrem o menu -->
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var LOTS=[
+    {id:'pista',name:'Pista',desc:'Acesso à pista e à área de alimentação',price:60,total:400,sold:312},
+    {id:'vip',name:'Área VIP',desc:'Mezanino, bar exclusivo e entrada separada',price:120,total:120,sold:104},
+    {id:'camarote',name:'Camarote (4 pessoas)',desc:'Espaço reservado para 4, com garçom',price:480,total:20,sold:17}
+  ];
+  var qty={pista:0,vip:0,camarote:0};
+  var couponOff=0, seq=1000;
+  var tickets=[
+    {code:'NN-7K2P9',lot:'Pista',buyer:'Mariana Lopes',used:true},
+    {code:'NN-3QX8D',lot:'Área VIP',buyer:'Carlos Eduardo',used:false},
+    {code:'NN-9M4TZ',lot:'Pista',buyer:'Beatriz Ramos',used:false},
+    {code:'NN-5RB1K',lot:'Camarote (4 pessoas)',buyer:'Família Prado',used:false}
+  ];
+  var mine=[];
+  function $(id){return document.getElementById(id)}
+  function money(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+  var toastT=null;
+  function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on')},2600)}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  /* QR demonstrativo: desenho gerado a partir do código (não é um QR de pagamento real) */
+  function qrSvg(seed){
+    var h=2166136261,i,c;
+    for(i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)}
+    function rnd(){h=Math.imul(h^h>>>15,2246822519);h^=h>>>13;return (h>>>0)/4294967296}
+    var n=21,cell=10,out='';
+    function finder(x,y){return '<rect x="'+x*cell+'" y="'+y*cell+'" width="70" height="70" fill="#1c1030"/><rect x="'+(x+1)*cell+'" y="'+(y+1)*cell+'" width="50" height="50" fill="#fff"/><rect x="'+(x+2)*cell+'" y="'+(y+2)*cell+'" width="30" height="30" fill="#1c1030"/>'}
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+      if((x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9))continue;
+      if(rnd()<0.44)out+='<rect x="'+x*cell+'" y="'+y*cell+'" width="'+cell+'" height="'+cell+'" fill="#1c1030"/>';
+    }
+    return '<svg viewBox="0 0 '+(n*cell)+' '+(n*cell)+'" role="img" aria-label="QR Code demonstrativo">'+out+finder(0,0)+finder(n-7,0)+finder(0,n-7)+'</svg>';
+  }
+  function totals(){
+    var sub=0,count=0;
+    LOTS.forEach(function(l){sub+=qty[l.id]*l.price;count+=qty[l.id]});
+    var off=Math.round(sub*couponOff*100)/100;
+    var fee=count?Math.round((sub-off)*0.05*100)/100:0;
+    return {sub:sub,off:off,fee:fee,total:sub-off+fee,count:count};
+  }
+  function renderLots(){
+    $('lots').innerHTML=LOTS.map(function(l){
+      var left=l.total-l.sold-qty[l.id];
+      var pct=Math.min(100,Math.round((l.sold+qty[l.id])/l.total*100));
+      return '<div class="card"><div class="lot"><div class="inf"><h3>'+esc(l.name)+'</h3>'
+        +'<div class="dim">'+esc(l.desc)+'</div>'
+        +'<div class="left'+(left<=20?' low':'')+'">'+(left>0?(left<=20?'Últimos '+left+' ingressos':'Restam '+left):'Esgotado')+'</div></div>'
+        +'<div><div class="price">'+money(l.price)+'</div></div>'
+        +'<div class="stepper"><button type="button" data-dec="'+l.id+'" aria-label="Tirar um ingresso '+esc(l.name)+'" '+(qty[l.id]?'':'disabled')+'>−</button><b>'+qty[l.id]+'</b>'
+        +'<button type="button" data-inc="'+l.id+'" aria-label="Adicionar um ingresso '+esc(l.name)+'" '+(left>0?'':'disabled')+'>+</button></div></div>'
+        +'<div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div>';
+    }).join('');
+  }
+  function summaryHtml(t){
+    if(!t.count)return '<h3>Sua sacola</h3><p class="dim" style="margin:0">Nenhum ingresso escolhido ainda. Use os botões + acima.</p>';
+    var lines=LOTS.filter(function(l){return qty[l.id]}).map(function(l){
+      return '<div class="sum-line"><span>'+qty[l.id]+' × '+esc(l.name)+'</span><span>'+money(qty[l.id]*l.price)+'</span></div>';
+    }).join('');
+    if(t.off)lines+='<div class="sum-line"><span>Cupom NEON10 (−10%)</span><span class="off">−'+money(t.off)+'</span></div>';
+    lines+='<div class="sum-line"><span>Taxa de serviço (5%)</span><span>'+money(t.fee)+'</span></div>';
+    lines+='<div class="sum-line total"><span>Total</span><span>'+money(t.total)+'</span></div>';
+    return '<h3>Sua sacola</h3>'+lines;
+  }
+  function render(){
+    renderLots();
+    var t=totals();
+    $('summary').innerHTML=summaryHtml(t);
+    $('go-pay').disabled=!t.count;
+    $('go-pay').textContent=t.count?('Pagar com Pix · '+money(t.total)):'Escolha um ingresso';
+    renderMine();renderPanel();
+  }
+  function renderMine(){
+    var b=$('my-badge');b.hidden=!mine.length;b.textContent=mine.length;
+    if(!mine.length){$('my-tickets').innerHTML='<div class="card empty">Você ainda não comprou ingressos nesta demonstração.<br>Escolha um ingresso na aba Comprar e pague com o Pix de exemplo.</div>';return}
+    $('my-tickets').innerHTML=mine.map(function(t){
+      return '<article class="ticket"><div class="thead"><b>Noite Neon — Show ao vivo</b><span>Sáb, 20 de dez · 21h · Espaço Aurora, Barueri/SP</span></div>'
+        +'<div class="tbody"><div class="qr">'+qrSvg(t.code)+'</div><div class="tinf">'
+        +'<b>'+esc(t.lot)+'</b><br>'+esc(t.buyer)+'<br>Código <span class="code">'+esc(t.code)+'</span><br>'
+        +(t.used?'<span class="pill used">JÁ ENTROU</span>':'<span class="pill">VÁLIDO</span>')
+        +'</div></div></article>';
+    }).join('');
+  }
+  function renderPanel(){
+    var sold=LOTS.reduce(function(s,l){return s+l.sold},0)+mine.length;
+    var entered=tickets.concat(mine).filter(function(t){return t.used}).length;
+    var revenue=LOTS.reduce(function(s,l){return s+l.sold*l.price},0);
+    $('panel-stats').innerHTML=
+      '<div class="stat"><b>'+sold+'</b><span>ingressos vendidos</span></div>'
+      +'<div class="stat"><b>'+entered+'</b><span>já entraram</span></div>'
+      +'<div class="stat"><b>'+money(revenue)+'</b><span>em vendas</span></div>';
+    $('buyers').innerHTML=tickets.concat(mine).map(function(t){
+      return '<div class="buyer"><div class="inf"><b>'+esc(t.buyer)+'</b>'
+        +'<div class="m">'+esc(t.lot)+' · código '+esc(t.code)+'</div></div>'
+        +(t.used?'<span class="pill used">ENTROU</span>':'<button type="button" class="btn small" data-check="'+esc(t.code)+'">Conferir</button>')
+        +'</div>';
+    }).join('');
+  }
+  function show(tab){
+    ['evento','pix','meus','portaria'].forEach(function(s){$('scr-'+s).classList.toggle('on',s===tab)});
+    document.querySelectorAll('#topMenu button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===tab||(tab==='pix'&&b.getAttribute('data-tab')==='evento'))});
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('#topMenu button').forEach(function(b){
+    b.addEventListener('click',function(){show(b.getAttribute('data-tab'));$('topMenu').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')});
+  });
+  $('menuBtn').addEventListener('click',function(){
+    var open=$('topMenu').classList.toggle('open');
+    $('menuBtn').setAttribute('aria-expanded',open?'true':'false');
+    $('menuBtn').setAttribute('aria-label',open?'Fechar o menu':'Abrir o menu');
+  });
+  $('lots').addEventListener('click',function(ev){
+    var inc=ev.target.closest('[data-inc]'),dec=ev.target.closest('[data-dec]');
+    if(inc){var l=LOTS.filter(function(x){return x.id===inc.getAttribute('data-inc')})[0];if(l.sold+qty[l.id]<l.total)qty[l.id]++}
+    if(dec){var id=dec.getAttribute('data-dec');if(qty[id]>0)qty[id]--}
+    if(inc||dec)render();
+  });
+  $('coupon-btn').addEventListener('click',function(){
+    var v=$('coupon').value.trim().toUpperCase();
+    if(v==='NEON10'){couponOff=0.10;$('coupon-msg').textContent='Cupom aplicado: 10% de desconto.';toast('Cupom NEON10 aplicado ✓')}
+    else{couponOff=0;$('coupon-msg').textContent='Cupom não encontrado. Na demo, tente NEON10.'}
+    render();
+  });
+  var pixInt=null;
+  $('go-pay').addEventListener('click',function(){
+    var name=$('buyer-name').value.trim();
+    if(!name){toast('Preencha seu nome para o ingresso');$('buyer-name').focus();return}
+    var t=totals();if(!t.count)return;
+    var code='00020126580014BR.GOV.BCB.PIX0136demo-noite-neon-'+(++seq)+'52040000530398654'+t.total.toFixed(2)+'5802BR5913NOITE NEON DEMO6007BARUERI62070503***6304DEMO';
+    $('pix-code').textContent=code;
+    $('pix-qr').innerHTML=qrSvg(code);
+    $('pix-summary').innerHTML=summaryHtml(t)+'<p class="dim" style="margin:8px 0 0">Ingresso em nome de <b style="color:#f5effc">'+esc(name)+'</b>. Pix demonstrativo: não pague de verdade.</p>';
+    show('pix');
+    var left=600;clearInterval(pixInt);
+    function tick(){var m=Math.floor(left/60),s=left%60;$('pix-timer').textContent='⏱ Reserva válida por '+m+':'+(s<10?'0':'')+s;if(left>0)left--}
+    tick();pixInt=setInterval(tick,1000);
+  });
+  $('pix-copy').addEventListener('click',function(){
+    var txt=$('pix-code').textContent;
+    function done(){toast('Código Pix copiado ✓')}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){toast('Copie o código na tela')});
+    else toast('Copie o código na tela');
+  });
+  $('pix-back').addEventListener('click',function(){clearInterval(pixInt);show('evento')});
+  $('pix-paid').addEventListener('click',function(){
+    clearInterval(pixInt);
+    var name=$('buyer-name').value.trim()||'Comprador';
+    LOTS.forEach(function(l){
+      for(var i=0;i<qty[l.id];i++){
+        seq++;
+        var code='NN-'+seq.toString(36).toUpperCase().slice(-3)+Math.random().toString(36).slice(2,5).toUpperCase();
+        mine.push({code:code,lot:l.name,buyer:name,used:false});
+      }
+      l.sold+=qty[l.id];qty[l.id]=0;
+    });
+    couponOff=0;$('coupon').value='';
+    $('coupon-msg').textContent='Dica da demo: o cupom NEON10 dá 10% off.';
+    render();show('meus');
+    toast('Pagamento confirmado ✓ Ingressos liberados');
+  });
+  function check(code){
+    code=(code||'').trim().toUpperCase();
+    var all=tickets.concat(mine);
+    var t=all.filter(function(x){return x.code===code})[0];
+    var box=$('check-result');
+    if(!code){box.className='check-result err';box.textContent='Digite o código do ingresso para conferir.';return}
+    if(!t){box.className='check-result err';box.textContent='✕ Código '+code+' não encontrado. Não liberar a entrada.';return}
+    if(t.used){box.className='check-result err';box.textContent='✕ '+t.buyer+' ('+t.lot+') já entrou com este ingresso. Não liberar de novo.';return}
+    t.used=true;
+    box.className='check-result ok';
+    box.textContent='✓ Entrada liberada: '+t.buyer+' · '+t.lot+' · código '+t.code+'.';
+    render();
+  }
+  $('check-btn').addEventListener('click',function(){check($('check-code').value);$('check-code').value=''});
+  $('check-code').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();check(this.value);this.value=''}});
+  $('buyers').addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-check]');
+    if(b)check(b.getAttribute('data-check'));
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Cardápio Digital — vários estabelecimentos</title>
+<meta name="description" content="Cardápio digital para vários estabelecimentos: cada loja com seu cardápio por link e QR Code, painel do lojista e pedidos pelo WhatsApp.">
+<style>
+:root{--bg:#f4f4f2;--surface:#fff;--ink:#191919;--muted:#6b6b66;--line:#e4e4de;--accent:#c2410c;--accent-ink:#fff;--ok:#15803d;--off:#b91c1c;--chip:#ececea;--shadow:0 10px 30px rgba(0,0,0,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1d1d1d;--ink:#f2f2ee;--muted:#a8a8a0;--line:#30302c;--chip:#2a2a28;--shadow:0 10px 30px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip}img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* topo */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.brand span{color:var(--accent)}
+.mode{margin-left:auto;display:flex;background:var(--chip);border-radius:999px;padding:4px}
+.mode button{border:0;background:transparent;padding:6px 16px;border-radius:999px;font-weight:600;color:var(--muted)}
+.mode button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+/* lojas */
+.intro{padding:22px 0 6px}
+.intro h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-.03em;line-height:1.15}
+.intro p{margin:0;color:var(--muted);max-width:62ch}
+.stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.store{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:0;overflow:hidden}
+.store img{width:100%;height:104px;object-fit:cover;display:block}
+.store .s-body{padding:12px 14px}
+.store b{display:block;font-size:1.02rem}
+.store small{color:var(--muted);display:block}
+.store .status{font-weight:700;font-size:.82rem}
+.store[aria-pressed="true"]{border-color:var(--accent)}
+.store small.status.on{color:var(--ok)}.store small.status.off{color:var(--off)}
+/* capa da loja */
+.cover{position:relative;border-radius:20px;overflow:hidden;margin-bottom:16px}
+.cover img{width:100%;height:230px;object-fit:cover;display:block}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.78));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff}
+.cover h2{margin:0;font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.02em}
+.cover p{margin:2px 0 0;opacity:.92}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:999px;font-size:.83rem;font-weight:600}
+/* busca e categorias */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 14px}
+.search input{flex:1;border:0;background:transparent;outline:none;min-height:44px;min-width:0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.cats button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-weight:600}
+.cats button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* itens */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;height:150px;object-fit:cover;display:block}
+.item .i-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item h3{margin:0;font-size:1.02rem}
+.item p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.tag{align-self:flex-start;background:var(--chip);border-radius:6px;padding:1px 8px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font-weight:800;font-size:1.08rem}
+.add{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:8px 18px;font-weight:700}
+.add:disabled{background:var(--chip);color:var(--muted);cursor:not-allowed}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:42px;height:42px;min-height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.1rem;font-weight:700;line-height:1}
+.qty b{min-width:24px;text-align:center}
+.unavail{color:var(--off);font-weight:700;font-size:.88rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+/* link e QR */
+.share{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:26px 0}
+.qr{width:132px;height:132px;background:#fff;border-radius:10px;padding:8px;border:1px solid var(--line)}
+.share h3{margin:0 0 4px}
+.share p{margin:0 0 10px;color:var(--muted)}
+.linkrow{display:flex;gap:8px;flex-wrap:wrap}
+.linkrow code{background:var(--chip);padding:9px 12px;border-radius:10px;font-size:.9rem;word-break:break-all}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px;font-weight:700}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.wa{background:#128c4b;border-color:#128c4b;color:#fff}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:8px 16px 20px}
+/* sem menu embaixo: três barras na superior direita, sacola no topo */
+.burger{margin-left:auto;flex:none;width:44px;height:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0}
+.burger svg{width:22px;height:22px}
+.topmenu{display:none;position:absolute;top:100%;right:16px;z-index:35;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow);min-width:230px}
+.topmenu.open{display:block}
+.topmenu button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left;font-weight:700;padding:12px;border-radius:11px;min-height:48px}
+.topmenu button:active{background:var(--chip)}
+@media(max-width:640px){.brand{order:1}.burger{order:2;margin-left:auto}.mode{order:3;margin-left:0}.cart-top{order:4;margin-left:auto}}
+.cart-top{flex:none;display:inline-flex;align-items:center;gap:8px;background:#128c4b;color:#fff;border:0;border-radius:999px;padding:10px 15px;font-weight:800;min-height:44px;box-shadow:var(--shadow)}
+.cart-top svg{width:20px;height:20px;flex:none}
+.cart-top:disabled{background:var(--chip);color:var(--muted);box-shadow:none}
+dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:0;max-width:min(560px,calc(100vw - 24px));width:100%;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.sheet{padding:20px;max-height:86vh;overflow:auto}
+.sheet h2{margin:0 0 4px}
+.sheet .sub{color:var(--muted);margin:0 0 14px}
+.cline{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cline .grow{flex:1}.cline small{color:var(--muted);display:block}
+.totals{margin:14px 0;display:grid;gap:4px}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{font-weight:800;font-size:1.12rem;border-top:1px solid var(--line);padding-top:8px}
+.field{display:grid;gap:4px;margin:10px 0}
+.field label{font-weight:600;font-size:.9rem}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sheet .actions{display:grid;gap:10px;margin-top:16px}
+.sheet .actions .btn{padding:13px;border-radius:12px;text-align:center;text-decoration:none}
+.msg{background:var(--chip);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:.92rem;margin:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1}
+/* painel */
+.panel[hidden],.client[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:18px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{font-size:1.35rem;display:block}
+.stat span{color:var(--muted);font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.card h3{margin:0 0 6px}.card p{color:var(--muted);margin:0 0 12px}
+.switch{display:flex;align-items:center;gap:12px;font-weight:600;padding:8px 0;cursor:pointer}
+.switch input{width:22px;height:22px;accent-color:var(--accent)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 120px auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow input,.newitem input,.newitem select{min-width:0}
+.prow input[type="text"],.prow input[type="number"]{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;min-height:42px;width:100%}
+.prow .del{border:0;background:transparent;color:var(--off);font-weight:700;padding:8px}
+.avail{display:flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;white-space:nowrap;cursor:pointer;padding:8px 0}
+.avail input{width:20px;height:20px;accent-color:var(--ok)}
+.newitem{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-top:14px}
+.newitem input,.newitem select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+.note{font-size:.88rem;color:var(--muted)}
+@media(max-width:640px){
+ .stores{grid-template-columns:1fr}
+ .store{display:flex}.store img{width:110px;height:auto;min-height:96px}
+ .grid{grid-template-columns:1fr}
+ .item{flex-direction:row}.item img{width:112px;height:auto;min-height:128px}
+ .share{grid-template-columns:1fr;justify-items:start}
+ .prow{grid-template-columns:1fr 104px}
+ .newitem{grid-template-columns:1fr 1fr}
+ .cover img{height:190px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">Cardápio<span>Digital</span></div>
+  <nav class="mode" aria-label="Modo de visualização">
+    <button id="modeClient" aria-pressed="true">Cliente</button>
+    <button id="modePanel" aria-pressed="false">Painel do lojista</button>
+  </nav>
+  <button id="cartBtn" class="cart-top" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.7 8.2a1.8 1.8 0 0 1-1.8 1.4H8.6a1.8 1.8 0 0 1-1.8-1.4L5 3H2.5"/><circle cx="9" cy="21" r="1.3"/><circle cx="18" cy="21" r="1.3"/></svg><span id="cartLabel">Sacola</span><span id="cartTotal"></span></button>
+  <button type="button" class="burger" id="menuBtn" aria-label="Abrir o menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="topmenu" id="topMenu" aria-label="Menu do cardápio">
+    <button type="button" data-nav="lojas">Escolher estabelecimento</button>
+    <button type="button" data-nav="cardapio">Ver o cardápio</button>
+    <button type="button" data-nav="painel">Painel do lojista</button>
+    <button type="button" data-nav="cliente">Visão do cliente</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Um cardápio para cada estabelecimento</h1>
+    <p>Cada loja tem seu próprio cardápio, com categorias, fotos e preços, acessível por link ou QR Code. O cliente monta a sacola e o pedido chega pronto no WhatsApp da loja.</p>
+  </section>
+
+  <div class="stores" id="stores" role="group" aria-label="Escolher estabelecimento"></div>
+
+  <!-- VISÃO DO CLIENTE -->
+  <div class="client" id="clientView">
+    <section class="cover">
+      <img id="coverImg" src="assets/burger.webp" alt="">
+      <div class="veil">
+        <h2 id="coverName"></h2>
+        <p id="coverDesc"></p>
+        <div class="badges" id="coverBadges"></div>
+      </div>
+    </section>
+
+    <div class="tools">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Buscar no cardápio…" aria-label="Buscar no cardápio">
+      </label>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+    <div class="grid" id="grid"></div>
+
+    <section class="share">
+      <div class="qr" id="qr" aria-hidden="true"></div>
+      <div>
+        <h3>Link e QR Code desta loja</h3>
+        <p id="shareText"></p>
+        <div class="linkrow">
+          <code id="storeLink"></code>
+          <button class="btn" id="copyLink">Copiar link</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAINEL DO LOJISTA -->
+  <div class="panel" id="panelView" hidden>
+    <div class="stats" id="stats"></div>
+
+    <section class="card">
+      <h3 id="panelStoreName"></h3>
+      <p>Controles da loja selecionada acima. As alterações aparecem na hora na visão do cliente.</p>
+      <label class="switch"><input type="checkbox" id="openToggle"> Loja aberta para pedidos</label>
+      <div class="field"><label for="waInput">WhatsApp que recebe os pedidos</label>
+        <input id="waInput" inputmode="tel" autocomplete="off"></div>
+      <div class="field"><label for="feeInput">Taxa de entrega (R$)</label>
+        <input id="feeInput" type="number" min="0" step="0.5"></div>
+    </section>
+
+    <section class="card">
+      <h3>Itens do cardápio</h3>
+      <p>Edite nome e preço, pause um item quando acabar ou exclua do cardápio.</p>
+      <div id="panelItems"></div>
+      <form class="newitem" id="newItemForm">
+        <input id="newName" placeholder="Nome do novo item" required aria-label="Nome do novo item">
+        <input id="newPrice" type="number" min="0" step="0.5" placeholder="Preço R$" required aria-label="Preço do novo item">
+        <select id="newCat" aria-label="Categoria do novo item"></select>
+        <button class="btn primary" type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Divulgar a loja</h3>
+      <p>Imprima o QR Code para a mesa, balcão ou panfleto, ou envie o link pelas redes sociais. Cada estabelecimento tem o seu.</p>
+      <div class="linkrow"><code id="panelLink"></code><button class="btn" id="copyLink2">Copiar link</button></div>
+      <p class="note" style="margin-top:10px">QR Code e link demonstrativos nesta página de portfólio.</p>
+    </section>
+  </div>
+
+  <footer>Demonstração para portfólio — estabelecimentos, preços e WhatsApp fictícios.</footer>
+</main>
+
+<!-- Sem menu embaixo: três barras na superior direita e sacola no topo -->
+
+<dialog id="cartDialog" aria-labelledby="cartTitle">
+  <div class="sheet">
+    <h2 id="cartTitle">Sua sacola</h2>
+    <p class="sub" id="cartStore"></p>
+    <div id="cartLines"></div>
+    <div class="seg" role="group" aria-label="Entrega ou retirada" style="margin-top:14px">
+      <button id="optDelivery" aria-pressed="true">Entrega</button>
+      <button id="optPickup" aria-pressed="false">Retirada no balcão</button>
+    </div>
+    <div class="field"><label for="custName">Seu nome</label><input id="custName" placeholder="Ex.: Maria" autocomplete="name"></div>
+    <div class="field" id="addrField"><label for="custAddr">Endereço de entrega</label><input id="custAddr" placeholder="Rua, número, bairro" autocomplete="street-address"></div>
+    <div class="field"><label for="paySel">Pagamento</label>
+      <select id="paySel"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></div>
+    <div class="field"><label for="custNote">Observação (opcional)</label><textarea id="custNote" rows="2" placeholder="Ex.: sem cebola, ponto da carne…"></textarea></div>
+    <div class="totals" id="cartTotals"></div>
+    <p class="note">Ao enviar, o pedido vai montado para o WhatsApp da loja. Número de exemplo nesta demonstração.</p>
+    <div class="actions">
+      <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+      <button class="btn" id="closeCart">Continuar vendo o cardápio</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var STORES=[
+{id:"brasa-burger",name:"Brasa Burger",kind:"Hamburgueria",desc:"Smash burgers na chapa, batata crocante e milk-shake artesanal.",img:"assets/burger.webp",accent:"#c2410c",hours:"18h às 23h30",eta:"30–45 min",fee:6,min:20,open:true,wa:"5511900000001",items:[
+ {id:"b1",cat:"Burgers",name:"Smash Clássico",desc:"Dois smash de 90g, queijo prato, alface, tomate e molho da casa no brioche.",price:24.9,available:true,pos:"30% 45%"},
+ {id:"b2",cat:"Burgers",name:"Smash Bacon",desc:"Dois smash, cheddar cremoso, bacon crocante e cebola caramelizada.",price:29.9,available:true,pos:"45% 40%"},
+ {id:"b3",cat:"Burgers",name:"Brasa Duplo",desc:"Dois burgers de 120g, queijo, picles e maionese defumada.",price:34.9,available:true,pos:"20% 55%"},
+ {id:"b4",cat:"Combos",name:"Combo Smash + Fritas",desc:"Smash Clássico, fritas médias e refrigerante lata.",price:36.9,available:true,pos:"60% 50%"},
+ {id:"b5",cat:"Acompanhamentos",name:"Fritas da Casa",desc:"Batata rústica com páprica e maionese de alho.",price:16.9,available:true,pos:"80% 60%"},
+ {id:"b6",cat:"Acompanhamentos",name:"Onion Rings",desc:"Anéis de cebola empanados, porção para compartilhar.",price:18.9,available:false,pos:"70% 35%"},
+ {id:"b7",cat:"Bebidas",name:"Milk-shake de Chocolate",desc:"400 ml, feito com sorvete artesanal e calda de chocolate.",price:19.9,available:true,pos:"15% 30%"},
+ {id:"b8",cat:"Bebidas",name:"Refrigerante Lata",desc:"350 ml — Coca-Cola, Guaraná ou Sprite.",price:7,available:true,pos:"90% 45%"}
+]},
+{id:"forno-alto",name:"Forno Alto Pizzaria",kind:"Pizzaria",desc:"Massa de fermentação lenta, molho de tomate pelati e borda recheada opcional.",img:"assets/pizza.jpg",accent:"#b91c1c",hours:"18h às 23h",eta:"40–55 min",fee:8,min:35,open:true,wa:"5511900000002",items:[
+ {id:"p1",cat:"Pizzas",name:"Pepperoni",desc:"Mussarela, pepperoni crocante e orégano. Tamanho grande, 8 fatias.",price:59.9,available:true,pos:"50% 45%"},
+ {id:"p2",cat:"Pizzas",name:"Margherita",desc:"Molho pelati, mussarela de búfala e manjericão fresco.",price:52.9,available:true,pos:"35% 35%"},
+ {id:"p3",cat:"Pizzas",name:"Calabresa Acebolada",desc:"Calabresa fatiada, cebola roxa e mussarela.",price:54.9,available:true,pos:"65% 55%"},
+ {id:"p4",cat:"Pizzas",name:"Quatro Queijos",desc:"Mussarela, parmesão, gorgonzola e catupiry.",price:62.9,available:true,pos:"45% 65%"},
+ {id:"p5",cat:"Pizzas doces",name:"Chocolate com Morango",desc:"Chocolate ao leite e morangos frescos. 8 fatias.",price:49.9,available:false,pos:"55% 30%"},
+ {id:"p6",cat:"Entradas",name:"Pão de Alho da Casa",desc:"Baguete gratinada com manteiga de alho e parmesão.",price:21.9,available:true,pos:"25% 60%"},
+ {id:"p7",cat:"Bebidas",name:"Refrigerante 2L",desc:"Coca-Cola ou Guaraná gelado.",price:14.9,available:true,pos:"75% 40%"},
+ {id:"p8",cat:"Bebidas",name:"Suco Natural 500ml",desc:"Laranja, maracujá ou abacaxi com hortelã.",price:12.9,available:true,pos:"60% 75%"}
+]},
+{id:"acai-da-praca",name:"Açaí da Praça",kind:"Açaí e sobremesas",desc:"Açaí cremoso batido na hora, frutas frescas e granola crocante.",img:"assets/acai.jpg",accent:"#6d28d9",hours:"13h às 22h",eta:"20–35 min",fee:5,min:15,open:false,wa:"5511900000003",items:[
+ {id:"a1",cat:"Açaí",name:"Açaí Tradicional 500ml",desc:"Açaí puro com granola e banana.",price:22.9,available:true,pos:"50% 40%"},
+ {id:"a2",cat:"Açaí",name:"Açaí com Morango 500ml",desc:"Açaí, morangos frescos, leite ninho e granola.",price:27.9,available:true,pos:"45% 30%"},
+ {id:"a3",cat:"Açaí",name:"Açaí Turbinado 700ml",desc:"Açaí, paçoca, leite condensado, banana e granola.",price:32.9,available:true,pos:"55% 55%"},
+ {id:"a4",cat:"Cremes",name:"Creme de Cupuaçu 400ml",desc:"Cupuaçu cremoso com castanha-do-pará triturada.",price:21.9,available:true,pos:"40% 65%"},
+ {id:"a5",cat:"Cremes",name:"Creme de Ninho 400ml",desc:"Creme de leite ninho com morango e raspas de chocolate.",price:23.9,available:false,pos:"60% 45%"},
+ {id:"a6",cat:"Adicionais",name:"Adicional de Paçoca",desc:"Paçoca esfarelada por cima do seu açaí.",price:4,available:true,pos:"50% 70%"},
+ {id:"a7",cat:"Adicionais",name:"Adicional de Leite Ninho",desc:"Colher generosa de leite ninho.",price:5,available:true,pos:"35% 50%"},
+ {id:"a8",cat:"Bebidas",name:"Água de Coco 500ml",desc:"Gelada, direto da fruta.",price:9.9,available:true,pos:"65% 60%"}
+]}];
+
+var cur=STORES[0], cat="Tudo", query="", delivery=true;
+var carts={}; STORES.forEach(function(s){carts[s.id]={}});
+var $=function(id){return document.getElementById(id)};
+var money=function(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var toastT;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2600)}
+
+function storeLink(s){return "cardapio.exemplo/"+s.id}
+function cartCount(){var c=carts[cur.id],n=0;for(var k in c)n+=c[k];return n}
+function cartSubtotal(){var c=carts[cur.id],t=0;cur.items.forEach(function(i){if(c[i.id])t+=c[i.id]*i.price});return t}
+
+function drawQR(seed){
+  var h=0;for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+  var n=21,cell=100/n,out='<svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="QR Code demonstrativo do cardápio"><rect width="100" height="100" fill="#fff"/>';
+  function rnd(){h=(h*1103515245+12345)>>>0;return h/4294967296}
+  function finder(x,y){return '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+7*cell+'" height="'+7*cell+'" fill="#111"/><rect x="'+(x+1)*cell+'" y="'+(y+1)*cell+'" width="'+5*cell+'" height="'+5*cell+'" fill="#fff"/><rect x="'+(x+2)*cell+'" y="'+(y+2)*cell+'" width="'+3*cell+'" height="'+3*cell+'" fill="#111"/>'}
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+    var inF=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
+    if(!inF&&rnd()>.52)out+='<rect x="'+x*cell+'" y="'+y*cell+'" width="'+cell+'" height="'+cell+'" fill="#111"/>';
+  }
+  out+=finder(0,0)+finder(n-7,0)+finder(0,n-7)+"</svg>";
+  $("qr").innerHTML=out;
+}
+
+function renderStores(){
+  $("stores").innerHTML=STORES.map(function(s){
+    return '<button class="store" data-store="'+s.id+'" aria-pressed="'+(s===cur)+'">'+
+    '<img src="'+s.img+'" alt="Foto de '+esc(s.kind.toLowerCase())+' do '+esc(s.name)+'" loading="lazy" decoding="async">'+
+    '<span class="s-body"><b>'+esc(s.name)+'</b><small>'+esc(s.kind)+' · '+esc(s.hours)+'</small>'+
+    '<small class="status '+(s.open?"on":"off")+'">'+(s.open?"Aberto agora":"Fechado hoje — folga da loja")+'</small></span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-store]"),function(b){
+    b.onclick=function(){cur=STORES.filter(function(s){return s.id===b.dataset.store})[0];cat="Tudo";query="";$("search").value="";renderAll();};
+  });
+}
+
+function renderCover(){
+  document.documentElement.style.setProperty("--accent",cur.accent);
+  $("coverImg").src=cur.img;$("coverImg").alt="Foto do cardápio de "+cur.name;
+  $("coverName").textContent=cur.name;
+  $("coverDesc").textContent=cur.desc;
+  $("coverBadges").innerHTML=
+    '<span>'+(cur.open?"Aberto":"Fechado")+' · '+esc(cur.hours)+'</span>'+
+    '<span>Entrega '+esc(cur.eta)+'</span>'+
+    '<span>Taxa '+money(cur.fee)+'</span>'+
+    '<span>Pedido mínimo '+money(cur.min)+'</span>';
+  $("storeLink").textContent=storeLink(cur);
+  $("panelLink").textContent=storeLink(cur);
+  $("shareText").textContent="O cliente aponta a câmera para o QR Code da mesa ou abre o link e cai direto no cardápio do "+cur.name+" — sem baixar aplicativo.";
+  drawQR(cur.id);
+}
+
+function catsOf(){var seen=[];cur.items.forEach(function(i){if(seen.indexOf(i.cat)<0)seen.push(i.cat)});return seen}
+function renderCats(){
+  var list=["Tudo"].concat(catsOf());
+  $("cats").innerHTML=list.map(function(c){return '<button data-cat="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(b){b.onclick=function(){cat=b.dataset.cat;renderCats();renderGrid()}});
+  $("newCat").innerHTML=catsOf().map(function(c){return '<option>'+esc(c)+'</option>'}).join("");
+}
+
+function qtyControl(item){
+  var q=carts[cur.id][item.id]||0;
+  if(!item.available)return '<span class="unavail">Indisponível hoje</span>';
+  if(!cur.open)return '<span class="unavail">Loja fechada</span>';
+  if(q===0)return '<button class="add" data-add="'+item.id+'">Adicionar</button>';
+  return '<span class="qty"><button data-dec="'+item.id+'" aria-label="Diminuir '+esc(item.name)+'">−</button><b>'+q+'</b><button data-inc="'+item.id+'" aria-label="Aumentar '+esc(item.name)+'">+</button></span>';
+}
+
+function renderGrid(){
+  var q=query.trim().toLowerCase();
+  var items=cur.items.filter(function(i){
+    return (cat==="Tudo"||i.cat===cat)&&(!q||(i.name+" "+i.desc+" "+i.cat).toLowerCase().indexOf(q)>=0);
+  });
+  var noPhoto={b6:1,b7:1,b8:1,p5:1,p6:1,p7:1,p8:1,a4:1,a5:1,a6:1,a7:1,a8:1};
+  $("grid").innerHTML=items.length?items.map(function(i){
+    return '<article class="item">'+(noPhoto[i.id]?"":'<img src="'+cur.img+'" alt="Foto ilustrativa de '+esc(i.name)+'" style="object-position:'+(i.pos||"50% 50%")+'" loading="lazy">')+
+    '<div class="i-body"><span class="tag">'+esc(i.cat)+'</span><h3>'+esc(i.name)+'</h3><p>'+esc(i.desc)+'</p>'+
+    '<div class="price-row"><span class="price">'+money(i.price)+'</span>'+qtyControl(i)+'</div></div></article>';
+  }).join(""):'<p class="empty">Nada encontrado para essa busca neste cardápio.</p>';
+  bindQty($("grid"));
+}
+
+function bindQty(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-add],[data-inc]"),function(b){
+    b.onclick=function(){var id=b.dataset.add||b.dataset.inc;carts[cur.id][id]=(carts[cur.id][id]||0)+1;syncCart();renderGrid();if($("cartDialog").open)renderCart();};
+  });
+  Array.prototype.forEach.call(root.querySelectorAll("[data-dec]"),function(b){
+    b.onclick=function(){var id=b.dataset.dec;carts[cur.id][id]--;if(carts[cur.id][id]<=0)delete carts[cur.id][id];syncCart();renderGrid();if($("cartDialog").open)renderCart();};
+  });
+}
+
+function syncCart(){
+  var n=cartCount(),btn=$("cartBtn");
+  btn.disabled=n===0;
+  $("cartLabel").textContent=n===0?"Sacola":("Sacola · "+n);
+  $("cartTotal").textContent=n===0?"":money(cartSubtotal());
+}
+
+function renderCart(){
+  var c=carts[cur.id];
+  $("cartStore").textContent=cur.name+" · "+(cur.open?"aberto até "+cur.hours.split(" às ")[1]:"fechado no momento");
+  var lines=cur.items.filter(function(i){return c[i.id]});
+  $("cartLines").innerHTML=lines.length?lines.map(function(i){
+    return '<div class="cline"><div class="grow"><b>'+esc(i.name)+'</b><small>'+money(i.price)+' cada</small></div>'+
+    '<span class="qty"><button data-dec="'+i.id+'" aria-label="Diminuir">−</button><b>'+c[i.id]+'</b><button data-inc="'+i.id+'" aria-label="Aumentar">+</button></span>'+
+    '<b>'+money(i.price*c[i.id])+'</b></div>';
+  }).join(""):'<p class="note">Sua sacola está vazia.</p>';
+  bindQty($("cartLines"));
+  var sub=cartSubtotal(),fee=delivery&&sub>0?cur.fee:0;
+  $("cartTotals").innerHTML='<div><span>Subtotal</span><span>'+money(sub)+'</span></div>'+
+    '<div><span>'+(delivery?"Taxa de entrega":"Retirada no balcão")+'</span><span>'+(delivery?money(fee):"Grátis")+'</span></div>'+
+    '<div class="grand"><span>Total</span><span>'+money(sub+fee)+'</span></div>'+
+    (sub>0&&sub<cur.min?'<p class="note">Faltam '+money(cur.min-sub)+' para o pedido mínimo de '+money(cur.min)+'.</p>':"");
+  $("addrField").style.display=delivery?"":"none";
+  $("optDelivery").setAttribute("aria-pressed",delivery);
+  $("optPickup").setAttribute("aria-pressed",!delivery);
+  updateWaLink(sub,fee);
+}
+
+function updateWaLink(sub,fee){
+  var c=carts[cur.id],lines=["Olá, "+cur.name+"! Quero fazer um pedido pelo cardápio digital:",""];
+  cur.items.forEach(function(i){if(c[i.id])lines.push(c[i.id]+"x "+i.name+" — "+money(i.price*c[i.id]))});
+  lines.push("",(delivery?"Entrega (taxa "+money(fee)+")":"Retirada no balcão"),"Total: "+money(sub+fee),"Pagamento: "+$("paySel").value);
+  if($("custName").value.trim())lines.push("Nome: "+$("custName").value.trim());
+  if(delivery&&$("custAddr").value.trim())lines.push("Endereço: "+$("custAddr").value.trim());
+  if($("custNote").value.trim())lines.push("Observação: "+$("custNote").value.trim());
+  $("sendWa").href="https://wa.me/"+cur.wa+"?text="+encodeURIComponent(lines.join("\n"));
+}
+
+function renderPanel(){
+  var avail=cur.items.filter(function(i){return i.available}).length;
+  $("stats").innerHTML=
+    '<div class="stat"><b>'+STORES.length+'</b><span>estabelecimentos na plataforma</span></div>'+
+    '<div class="stat"><b>'+cur.items.length+'</b><span>itens neste cardápio</span></div>'+
+    '<div class="stat"><b>'+avail+'</b><span>itens disponíveis hoje</span></div>'+
+    '<div class="stat"><b>'+(cur.open?"Aberta":"Fechada")+'</b><span>'+esc(cur.hours)+'</span></div>';
+  $("panelStoreName").textContent="Loja: "+cur.name;
+  $("openToggle").checked=cur.open;
+  $("waInput").value=cur.wa;
+  $("feeInput").value=cur.fee;
+  $("panelItems").innerHTML=cur.items.map(function(i){
+    return '<div class="prow"><input type="text" value="'+esc(i.name)+'" data-name="'+i.id+'" aria-label="Nome do item">'+
+    '<input type="number" min="0" step="0.5" value="'+i.price+'" data-price="'+i.id+'" aria-label="Preço de '+esc(i.name)+'">'+
+    '<label class="avail"><input type="checkbox" data-avail="'+i.id+'" '+(i.available?"checked":"")+'> Disponível</label>'+
+    '<button class="del" data-del="'+i.id+'">Excluir</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-name]"),function(inp){
+    inp.onchange=function(){findItem(inp.dataset.name).name=inp.value.trim()||findItem(inp.dataset.name).name;renderGrid();toast("Item atualizado no cardápio.")};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-price]"),function(inp){
+    inp.onchange=function(){var v=parseFloat(inp.value);if(!isNaN(v)&&v>=0){findItem(inp.dataset.price).price=v;renderCover();renderGrid();syncCart();toast("Preço atualizado: "+money(v))}};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-avail]"),function(inp){
+    inp.onchange=function(){findItem(inp.dataset.avail).available=inp.checked;renderGrid();renderPanelStatsOnly();toast(inp.checked?"Item disponível de novo.":"Item pausado no cardápio.")};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){
+    b.onclick=function(){var it=findItem(b.dataset.del);cur.items=cur.items.filter(function(i){return i!==it});delete carts[cur.id][it.id];renderAll();toast("“"+it.name+"” saiu do cardápio.")};
+  });
+}
+function renderPanelStatsOnly(){var keep=$("panelItems").innerHTML;renderPanel();}
+function findItem(id){return cur.items.filter(function(i){return i.id===id})[0]}
+
+function renderAll(){renderStores();renderCover();renderCats();renderGrid();syncCart();renderPanel()}
+
+$("search").addEventListener("input",function(e){query=e.target.value;renderGrid()});
+$("cartBtn").onclick=function(){renderCart();$("cartDialog").showModal()};
+$("closeCart").onclick=function(){$("cartDialog").close()};
+$("optDelivery").onclick=function(){delivery=true;renderCart()};
+$("optPickup").onclick=function(){delivery=false;renderCart()};
+["custName","custAddr","custNote","paySel"].forEach(function(id){$(id).addEventListener("input",function(){renderCart()})});
+$("sendWa").addEventListener("click",function(e){
+  if(cartSubtotal()<cur.min){e.preventDefault();toast("Pedido mínimo de "+money(cur.min)+" nesta loja.");return}
+  if(delivery&&!$("custAddr").value.trim()){e.preventDefault();toast("Preencha o endereço de entrega.");$("custAddr").focus()}
+});
+function copyLink(){
+  var txt="https://"+storeLink(cur);
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("Link copiado: "+txt)},function(){toast(txt)})}
+  else toast(txt);
+}
+$("copyLink").onclick=copyLink;$("copyLink2").onclick=copyLink;
+
+function setMode(panel){
+  $("clientView").hidden=panel;$("panelView").hidden=!panel;
+  $("modeClient").setAttribute("aria-pressed",!panel);
+  $("modePanel").setAttribute("aria-pressed",panel);
+  $("cartBtn").style.display=panel?"none":"";
+  if(panel)renderPanel();
+}
+$("menuBtn").onclick=function(){var open=$("topMenu").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",open);$("menuBtn").setAttribute("aria-label",open?"Fechar o menu":"Abrir o menu")};
+Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(b){
+  b.onclick=function(){
+    $("topMenu").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");
+    var k=b.dataset.nav;
+    if(k==="painel"){setMode(true);window.scrollTo({top:0,behavior:"smooth"})}
+    else if(k==="cliente"){setMode(false);window.scrollTo({top:0,behavior:"smooth"})}
+    else if(k==="lojas"){setMode(false);$("stores").scrollIntoView({behavior:"smooth",block:"start"})}
+    else{setMode(false);document.querySelector(".tools").scrollIntoView({behavior:"smooth",block:"start"})}
+  };
+});
+$("modeClient").onclick=function(){setMode(false)};
+$("modePanel").onclick=function(){setMode(true)};
+
+$("openToggle").onchange=function(e){cur.open=e.target.checked;renderAll();toast(cur.open?cur.name+" aberta para pedidos.":cur.name+" fechada — clientes veem o cardápio, mas não pedem.")};
+$("waInput").onchange=function(e){cur.wa=e.target.value.replace(/\D/g,"")||cur.wa;e.target.value=cur.wa;toast("WhatsApp de pedidos atualizado.")};
+$("feeInput").onchange=function(e){var v=parseFloat(e.target.value);if(!isNaN(v)&&v>=0){cur.fee=v;renderCover();toast("Taxa de entrega: "+money(v))}};
+$("newItemForm").onsubmit=function(e){
+  e.preventDefault();
+  var name=$("newName").value.trim(),price=parseFloat($("newPrice").value);
+  if(!name||isNaN(price))return;
+  cur.items.push({id:"i"+Date.now(),cat:$("newCat").value,name:name,desc:"Novo item do cardápio.",price:price,available:true,pos:"50% 50%"});
+  $("newName").value="";$("newPrice").value="";
+  renderAll();toast("“"+name+"” entrou no cardápio do "+cur.name+".");
+};
+
+renderAll();
+</script>
+</body>
+</html>
